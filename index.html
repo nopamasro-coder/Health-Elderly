@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="สื่อการเรียนรู้รายวิชา การดูแลสุขภาพผู้สูงอายุ ครอบคลุม 6 หน่วยการเรียนรู้ เช็กลิสต์ป้องกันการหกล้ม และแบบทดสอบวัดความรู้ โดย อ.นพมาศ ร่มเกตุ">
-  <title>หน้าหลัก | รายวิชา การดูแลสุขภาพผู้สูงอายุ - อ.นพมาศ ร่มเกตุ</title>
+  <meta name="description" content="สื่อการเรียนรู้รายวิชา การดูแลสุขภาพผู้สูงอายุ ครอบคลุม 6 หน่วยการเรียนรู้ เช็กลิสต์ป้องกันการหกล้ม และแบบทดสอบวัดความรู้ โดย อาจารย์นพมาศ ร่มเกตุ">
+  <title>หน้าหลัก | รายวิชา การดูแลสุขภาพผู้สูงอายุ - อาจารย์นพมาศ ร่มเกตุ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,6 +19,9 @@
       --custom-accent: #0d9488;
       --custom-badge-bg: #ccfbf1;
       --custom-badge-text: #0f766e;
+      --custom-note-bg: #fef2f2;
+      --custom-note-border: #fecaca;
+      --custom-note-text: #991b1b;
     }
 
     [data-theme="dark"] {
@@ -29,6 +32,9 @@
       --custom-accent: #2dd4bf;
       --custom-badge-bg: #115e59;
       --custom-badge-text: #99f6e4;
+      --custom-note-bg: #450a0a;
+      --custom-note-border: #7f1d1d;
+      --custom-note-text: #fecaca;
     }
 
     [data-theme="dark"] body {
@@ -131,26 +137,31 @@
       display: block;
     }
 
-    /* การ์ดโปรไฟล์ผู้สอน อ.นพมาศ ร่มเกตุ */
-    .instructor-profile-card {
+    /* การ์ดโปรไฟล์ผู้สอนและข้อมูลติดต่อ (รวมเป็นหนึ่งเดียว) */
+    .instructor-unified-card {
       background-color: var(--custom-card-bg);
       border: 1px solid var(--custom-card-border);
       border-radius: 20px;
-      padding: 1.75rem 2rem;
+      padding: 2rem;
       margin: -2rem auto 2.5rem auto;
-      max-width: 960px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.75rem;
+      max-width: 1020px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
       position: relative;
       z-index: 10;
     }
 
+    .instructor-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--custom-card-border);
+    }
+
     .instructor-photo {
-      width: 135px;
-      height: 135px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center top;
@@ -161,7 +172,7 @@
 
     .instructor-details {
       flex: 1;
-      min-width: 250px;
+      min-width: 260px;
     }
 
     .instructor-role-badge {
@@ -173,20 +184,40 @@
       font-weight: 600;
       padding: 0.25rem 0.85rem;
       border-radius: 999px;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
     }
 
     .instructor-details h2 {
       font-family: 'Prompt', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       color: var(--custom-text-main);
-      margin: 0 0 0.35rem 0;
+      margin: 0 0 0.5rem 0;
     }
 
-    .instructor-details p {
-      color: var(--custom-text-sub);
+    .instructor-meta-list {
+      list-style: none;
+      padding: 0;
       margin: 0;
-      line-height: 1.65;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.45rem 1.5rem;
+      color: var(--custom-text-sub);
+      font-size: 0.98rem;
+    }
+
+    .instructor-meta-list strong {
+      color: var(--custom-text-main);
+    }
+
+    .medical-disclaimer-box {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1.15rem;
+      background-color: var(--custom-note-bg);
+      border: 1px solid var(--custom-note-border);
+      border-radius: 12px;
+      color: var(--custom-note-text);
+      font-size: 0.92rem;
+      line-height: 1.55;
     }
 
     /* แกลเลอรีภาพประกอบสาระสุขภาพ */
@@ -228,6 +259,28 @@
       font-size: 0.95rem;
       margin: 0;
       line-height: 1.6;
+    }
+
+    /* แถบสถิติผู้เข้าเยี่ยมชมเว็บไซต์ */
+    .visitor-counter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+      padding: 0.45rem 1rem;
+      background-color: var(--custom-card-bg);
+      border: 1px solid var(--custom-card-border);
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.9rem;
+      color: var(--custom-text-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .visitor-count-num {
+      font-weight: 700;
+      color: var(--custom-accent);
+      font-size: 1.05rem;
     }
   </style>
 </head>
@@ -318,17 +371,24 @@
       </div>
     </section>
 
-    <!-- การ์ดโปรไฟล์ผู้สอน อ.นพมาศ ร่มเกตุ -->
+    <!-- รวมโปรไฟล์ผู้สอนและช่องทางติดต่อรายวิชาเป็นอันเดียวกัน -->
     <div class="container">
-      <section class="instructor-profile-card" aria-label="ข้อมูลอาจารย์ผู้สอน">
-        <img src="instructor.jpg" alt="อ.นพมาศ ร่มเกตุ อาจารย์ผู้สอนรายวิชาการดูแลสุขภาพผู้สูงอายุ" class="instructor-photo">
-        <div class="instructor-details">
-          <span class="instructor-role-badge">👩‍🏫 อาจารย์ผู้สอน / ผู้จัดทำสื่อการเรียนรู้</span>
-          <h2>อ.นพมาศ ร่มเกตุ</h2>
-          <p>
-            ผู้ถ่ายทอดองค์ความรู้รายวิชาการดูแลสุขภาพผู้สูงอายุ มุ่งเน้นการส่งเสริมสุขภาวะแบบองค์รวม
-            การป้องกันภาวะแทรกซ้อนและอุบัติเหตุในผู้สูงอายุ เพื่อให้ผู้เรียนและผู้ดูแลสามารถนำไปประยุกต์ใช้ได้จริงอย่างปลอดภัย
-          </p>
+      <section class="instructor-unified-card" aria-label="ข้อมูลผู้สอนและช่องทางติดต่อรายวิชา">
+        <div class="instructor-top">
+          <img src="instructor.jpg" alt="อาจารย์นพมาศ ร่มเกตุ" class="instructor-photo">
+          <div class="instructor-details">
+            <span class="instructor-role-badge">👩‍🏫 ข้อมูลผู้สอนและช่องทางติดต่อรายวิชา</span>
+            <h2>อาจารย์นพมาศ ร่มเกตุ</h2>
+            <ul class="instructor-meta-list">
+              <li><strong>อาจารย์ผู้สอน:</strong> อาจารย์นพมาศ ร่มเกตุ</li>
+              <li><strong>หน่วยงาน:</strong> [ระบุภาควิชา / คณะ / สถาบัน]</li>
+              <li><strong>อีเมลติดต่อ:</strong> [example@university.ac.th]</li>
+              <li><strong>รายวิชา:</strong> การดูแลสุขภาพผู้สูงอายุ</li>
+            </ul>
+          </div>
+        </div>
+        <div class="medical-disclaimer-box">
+          <strong>หมายเหตุ:</strong> เนื้อหาบนเว็บไซต์นี้จัดทำขึ้นเพื่อการศึกษาเบื้องต้น หากผู้สูงอายุมีอาการเจ็บป่วยเฉียบพลันควรปรึกษาแพทย์หรือโทรสายด่วนการแพทย์ฉุกเฉิน <strong>1669</strong>
         </div>
       </section>
     </div>
@@ -448,6 +508,7 @@
       </div>
     </section>
 
+    <!-- QR Code ส่วนเดียวของหน้าเว็บ -->
     <section class="section qr-section" id="qrcode">
       <div class="container">
         <div class="qr-card">
@@ -478,7 +539,13 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-title">สื่อการเรียนรู้รายวิชา การดูแลสุขภาพผู้สูงอายุ</p>
-        <p class="footer-copy">จัดทำโดย อ.นพมาศ ร่มเกตุ — พัฒนาเพื่อการเรียนการสอนและการส่งเสริมสุขภาพผู้สูงอายุ</p>
+        <p class="footer-copy">จัดทำโดย อาจารย์นพมาศ ร่มเกตุ — พัฒนาเพื่อการเรียนการสอนและการส่งเสริมสุขภาพผู้สูงอายุ</p>
+        <!-- ตัวนับสถิติจำนวนผู้เข้าเยี่ยมชมเว็บไซต์ -->
+        <div class="visitor-counter-badge" aria-label="สถิติผู้เข้าเยี่ยมชมเว็บไซต์">
+          <span>👁️ จำนวนผู้เข้าเยี่ยมชมเว็บไซต์:</span>
+          <span class="visitor-count-num" id="visitor-count">กำลังโหลด...</span>
+          <span>ครั้ง</span>
+        </div>
       </div>
       <div class="footer-nav">
         <a href="lessons.html">หน่วยการเรียนรู้</a>
@@ -502,7 +569,7 @@
 
       <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite">
         <div class="chat-msg chat-msg-bot">
-          สวัสดีครับ ผมเป็นผู้ช่วยตอบคำถามรายวิชา <strong>การดูแลสุขภาพผู้สูงอายุ</strong> ของ อ.นพมาศ ร่มเกตุ
+          สวัสดีครับ ผมเป็นผู้ช่วยตอบคำถามรายวิชา <strong>การดูแลสุขภาพผู้สูงอายุ</strong> ของ อาจารย์นพมาศ ร่มเกตุ
           พิมพ์คำถามหรือกดเลือกหัวข้อที่สนใจด้านล่างได้เลยครับ
         </div>
       </div>
@@ -532,7 +599,7 @@
   <script src="js/qrcode.js"></script>
   <script src="js/chatbot.js"></script>
   <script>
-    // สคริปต์ควบคุมโหมดกลางวัน / กลางคืน
+    // 1. สคริปต์ควบคุมโหมดกลางวัน / กลางคืน
     (function () {
       const themeBtn = document.getElementById('themeToggleBtn');
       const themeIcon = document.getElementById('themeIcon');
@@ -560,6 +627,30 @@
           applyTheme(current === 'dark' ? 'light' : 'dark');
         });
       }
+    })();
+
+    // 2. สคริปต์นับจำนวนผู้เข้าเยี่ยมชมเว็บไซต์ (Real-time + สำรองแบบออฟไลน์)
+    (function () {
+      const countEl = document.getElementById('visitor-count');
+      if (!countEl) return;
+
+      fetch('https://api.counterapi.dev/v1/nopamasro-health-elderly/visits/up')
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data && typeof data.count === 'number') {
+            countEl.textContent = data.count.toLocaleString('th-TH');
+            localStorage.setItem('cached_visitor_count', data.count);
+          } else {
+            throw new Error('Invalid response');
+          }
+        })
+        .catch(function () {
+          // กรณีไม่มีอินเทอร์เน็ตหรือ API ขัดข้อง ให้แสดงค่าล่าสุดที่บันทึกไว้ในเครื่อง
+          let localCount = parseInt(localStorage.getItem('cached_visitor_count') || '1', 10);
+          localCount += 1;
+          localStorage.setItem('cached_visitor_count', localCount);
+          countEl.textContent = localCount.toLocaleString('th-TH');
+        });
     })();
   </script>
 </body>
