@@ -10,648 +10,1014 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* ระบบโหมดกลางวัน / กลางคืน (Light & Dark Mode) */
-    :root {
-      --custom-card-bg: #ffffff;
-      --custom-card-border: #e2e8f0;
-      --custom-text-main: #1e293b;
-      --custom-text-sub: #475569;
-      --custom-accent: #0d9488;
-      --custom-badge-bg: #ccfbf1;
-      --custom-badge-text: #0f766e;
-      --custom-note-bg: #fef2f2;
-      --custom-note-border: #fecaca;
-      --custom-note-text: #991b1b;
-    }
-
-    [data-theme="dark"] {
-      --custom-card-bg: #1e293b;
-      --custom-card-border: #334155;
-      --custom-text-main: #f8fafc;
-      --custom-text-sub: #cbd5e1;
-      --custom-accent: #2dd4bf;
-      --custom-badge-bg: #115e59;
-      --custom-badge-text: #99f6e4;
-      --custom-note-bg: #450a0a;
-      --custom-note-border: #7f1d1d;
-      --custom-note-text: #fecaca;
-    }
-
-    [data-theme="dark"] body {
-      background-color: #0f172a !important;
-      color: #f8fafc !important;
-    }
-
-    [data-theme="dark"] .site-header,
-    [data-theme="dark"] .site-footer {
-      background-color: #1e293b !important;
-      border-color: #334155 !important;
-      color: #f8fafc !important;
-    }
-
-    [data-theme="dark"] .nav-list a,
-    [data-theme="dark"] .brand-title,
-    [data-theme="dark"] .brand-subtitle,
-    [data-theme="dark"] .footer-nav a,
-    [data-theme="dark"] .footer-copy {
-      color: #f8fafc !important;
-    }
-
-    [data-theme="dark"] .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%) !important;
-    }
-
-    [data-theme="dark"] .section-alt {
-      background-color: #162032 !important;
-    }
-
-    [data-theme="dark"] .unit-card,
-    [data-theme="dark"] .stat-card,
-    [data-theme="dark"] .checklist-box,
-    [data-theme="dark"] .qr-card,
-    [data-theme="dark"] .chatbot-panel {
-      background-color: #1e293b !important;
-      border-color: #334155 !important;
-      color: #f8fafc !important;
-    }
-
-    [data-theme="dark"] .unit-card p,
-    [data-theme="dark"] .section-lead,
-    [data-theme="dark"] .checklist-item label,
-    [data-theme="dark"] .qr-text p {
-      color: #cbd5e1 !important;
-    }
-
-    [data-theme="dark"] .chatbot-messages {
-      background-color: #0f172a !important;
-    }
-
-    [data-theme="dark"] .chat-msg-bot {
-      background-color: #1e293b !important;
-      color: #f8fafc !important;
-      border: 1px solid #334155;
-    }
-
-    [data-theme="dark"] .chatbot-input {
-      background-color: #0f172a !important;
-      color: #f8fafc !important;
-      border-color: #334155 !important;
-    }
-
-    /* ปุ่มสลับโหมดสีบน Navbar */
-    .theme-toggle-btn {
-      background: var(--custom-card-bg);
-      color: var(--custom-text-main);
-      border: 1px solid var(--custom-card-border);
+    /* ปุ่มสลับโหมดกลางวัน / กลางคืน และปุ่มโหมดแอดมิน */
+    .utility-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(15, 118, 110, 0.35);
+      background-color: #ffffff;
+      color: #0f172a;
       font-family: 'Prompt', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .utility-action-btn:hover {
+      border-color: #0d9488;
+      transform: translateY(-1px);
+    }
+
+    .utility-action-btn.is-admin-active {
+      background-color: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    /* แถบควบคุมสำหรับแอดมินด้านบน */
+    .admin-toolbar {
+      display: none;
+      background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc;
+      padding: 0.75rem 0;
+      border-bottom: 2px solid #f59e0b;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    body.admin-mode .admin-toolbar {
+      display: block;
+    }
+
+    .admin-toolbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .admin-toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.92rem;
+      color: #fbbf24;
+    }
+
+    .admin-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .admin-btn {
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      border: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      margin-left: 0.5rem;
-      transition: all 0.2s ease;
+      transition: opacity 0.2s;
     }
 
-    .theme-toggle-btn:hover {
-      border-color: var(--custom-accent);
-      transform: translateY(-1px);
+    .admin-btn:hover {
+      opacity: 0.9;
     }
 
-    /* ภาพแบนเนอร์ใน Hero */
-    .hero-banner-wrap {
-      margin-top: 1.75rem;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-      border: 2px solid rgba(255, 255, 255, 0.25);
+    .admin-btn-save {
+      background-color: #10b981;
+      color: #ffffff;
     }
 
-    .hero-banner-wrap img {
+    .admin-btn-export {
+      background-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .admin-btn-reset {
+      background-color: #64748b;
+      color: #ffffff;
+    }
+
+    /* ไฮไลต์ช่องที่แก้ไขได้เมื่อเปิดโหมดแอดมิน */
+    body.admin-mode [data-editable] {
+      outline: 2px dashed #f59e0b;
+      outline-offset: 3px;
+      border-radius: 4px;
+      padding: 0 4px;
+      background-color: rgba(245, 158, 11, 0.12);
+      cursor: text;
+    }
+
+    body.admin-mode [data-editable]:focus {
+      outline: 2px solid #10b981;
+      background-color: rgba(16, 185, 129, 0.15);
+    }
+
+    /* ฟอร์มเพิ่มเนื้อหาการสอนใหม่ (แสดงเฉพาะโหมดแอดมิน) */
+    .admin-add-lesson-box {
+      display: none;
+      background-color: var(--surface, #ffffff);
+      border: 2px dashed #0d9488;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    body.admin-mode .admin-add-lesson-box {
+      display: block;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-input, .admin-textarea, .admin-select {
       width: 100%;
-      max-height: 360px;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 0.98rem;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    html[data-theme="dark"] .admin-input,
+    html[data-theme="dark"] .admin-textarea,
+    html[data-theme="dark"] .admin-select {
+      background-color: #0f172a;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+
+    .admin-textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .custom-lesson-delete-btn {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #ef4444;
+      background-color: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    body.admin-mode .custom-lesson-delete-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* โหมดกลางคืน (Dark Mode) */
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border: #334155;
+      --primary-dark: #2dd4bf;
+    }
+
+    html[data-theme="dark"] body {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .top-utility {
+      background-color: #0b1120;
+      border-bottom: 1px solid #1e293b;
+      color: #e2e8f0;
+    }
+
+    html[data-theme="dark"] .site-header {
+      background-color: #1e293b;
+      border-bottom-color: #334155;
+    }
+
+    html[data-theme="dark"] .brand,
+    html[data-theme="dark"] .nav-links a {
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+    }
+
+    html[data-theme="dark"] .section-alt {
+      background-color: #162032;
+    }
+
+    html[data-theme="dark"] .card,
+    html[data-theme="dark"] .hero-card,
+    html[data-theme="dark"] .qr-card,
+    html[data-theme="dark"] .stat-box,
+    html[data-theme="dark"] .instructor-unified-card,
+    html[data-theme="dark"] .health-photo-card,
+    html[data-theme="dark"] .admin-add-lesson-box {
+      background-color: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .card p,
+    html[data-theme="dark"] .section-header p,
+    html[data-theme="dark"] .hero-desc,
+    html[data-theme="dark"] .stat-label,
+    html[data-theme="dark"] .instructor-meta {
+      color: #cbd5e1;
+    }
+
+    html[data-theme="dark"] .qr-url-box {
+      background-color: #0f172a;
+      border-color: #334155;
+      color: #2dd4bf;
+    }
+
+    html[data-theme="dark"] .utility-action-btn {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    /* ภาพตกแต่งในส่วน Hero */
+    .hero-banner-img {
+      margin-top: 1.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+    }
+
+    .hero-banner-img img {
+      width: 100%;
+      max-height: 280px;
       object-fit: cover;
       display: block;
     }
 
-    /* การ์ดโปรไฟล์ผู้สอนและข้อมูลติดต่อ (รวมเป็นหนึ่งเดียว) */
-    .instructor-unified-card {
-      background-color: var(--custom-card-bg);
-      border: 1px solid var(--custom-card-border);
-      border-radius: 20px;
-      padding: 2rem;
-      margin: -2rem auto 2.5rem auto;
-      max-width: 1020px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-      position: relative;
-      z-index: 10;
+    /* ภาพตกแต่งประกอบสาระสุขภาพ */
+    .health-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
     }
 
-    .instructor-top {
+    .health-photo-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .health-photo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .health-photo-caption {
+      padding: 0.9rem 1.15rem;
+      font-size: 0.92rem;
+    }
+
+    .health-photo-caption strong {
+      display: block;
+      font-family: 'Prompt', sans-serif;
+      color: var(--primary-dark, #0f766e);
+      margin-bottom: 0.2rem;
+    }
+
+    /* การ์ดข้อมูลผู้สอนแบบรวมเป็นหนึ่งเดียว */
+    .instructor-unified-card {
+      background: var(--surface, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-left: 5px solid #0d9488;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .instructor-flex {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1.75rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--custom-card-border);
+      gap: 1.5rem;
     }
 
-    .instructor-photo {
-      width: 140px;
-      height: 140px;
+    .instructor-avatar-img {
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
       object-fit: cover;
       object-position: center top;
-      border: 4px solid var(--custom-accent);
-      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
+      border: 4px solid #0d9488;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
       flex-shrink: 0;
     }
 
-    .instructor-details {
+    .instructor-body {
       flex: 1;
       min-width: 260px;
     }
 
-    .instructor-role-badge {
-      display: inline-block;
-      background-color: var(--custom-badge-bg);
-      color: var(--custom-badge-text);
-      font-family: 'Prompt', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.25rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 0.5rem;
+    .instructor-body h3 {
+      font-size: 1.35rem;
+      margin: 0.25rem 0 0.5rem 0;
+      color: var(--primary-dark, #0f766e);
     }
 
-    .instructor-details h2 {
-      font-family: 'Prompt', sans-serif;
-      font-size: 1.55rem;
-      color: var(--custom-text-main);
-      margin: 0 0 0.5rem 0;
+    .instructor-meta {
+      margin: 0 0 0.75rem 0;
+      line-height: 1.7;
+      font-size: 0.96rem;
     }
 
-    .instructor-meta-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.45rem 1.5rem;
-      color: var(--custom-text-sub);
-      font-size: 0.98rem;
-    }
-
-    .instructor-meta-list strong {
-      color: var(--custom-text-main);
-    }
-
-    .medical-disclaimer-box {
-      margin-top: 1.25rem;
-      padding: 0.85rem 1.15rem;
-      background-color: var(--custom-note-bg);
-      border: 1px solid var(--custom-note-border);
-      border-radius: 12px;
-      color: var(--custom-note-text);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-
-    /* แกลเลอรีภาพประกอบสาระสุขภาพ */
-    .health-showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .showcase-card {
-      background-color: var(--custom-card-bg);
-      border: 1px solid var(--custom-card-border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-    }
-
-    .showcase-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .showcase-caption {
-      padding: 1.25rem;
-    }
-
-    .showcase-caption h3 {
-      font-family: 'Prompt', sans-serif;
-      font-size: 1.15rem;
-      color: var(--custom-accent);
-      margin: 0 0 0.4rem 0;
-    }
-
-    .showcase-caption p {
-      color: var(--custom-text-sub);
-      font-size: 0.95rem;
-      margin: 0;
+    .instructor-note {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background-color: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      font-size: 0.9rem;
       line-height: 1.6;
     }
 
     /* แถบสถิติผู้เข้าเยี่ยมชมเว็บไซต์ */
-    .visitor-counter-badge {
+    .visitor-stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      margin-top: 0.85rem;
-      padding: 0.45rem 1rem;
-      background-color: var(--custom-card-bg);
-      border: 1px solid var(--custom-card-border);
+      gap: 0.45rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
+      background-color: rgba(13, 148, 136, 0.15);
+      border: 1px solid rgba(45, 212, 191, 0.35);
       font-family: 'Prompt', sans-serif;
-      font-size: 0.9rem;
-      color: var(--custom-text-main);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      font-size: 0.88rem;
     }
 
-    .visitor-count-num {
-      font-weight: 700;
-      color: var(--custom-accent);
-      font-size: 1.05rem;
+    .visitor-stat-pill strong {
+      color: #2dd4bf;
+      font-size: 1rem;
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
 
+  <!-- แถบเครื่องมือแอดมิน (แสดงเมื่อเข้าสู่โหมดแอดมิน) -->
+  <div class="admin-toolbar" id="adminToolbar" role="region" aria-label="แถบเครื่องมือผู้ดูแลระบบ">
+    <div class="container admin-toolbar-inner">
+      <div class="admin-toolbar-title">
+        <span>🛠️ โหมดแอดมินเปิดใช้งาน: คลิกที่ข้อความกรอบเส้นประเพื่อแก้ไขข้อมูล หรือเพิ่มบทเรียนด้านล่าง</span>
+      </div>
+      <div class="admin-toolbar-actions">
+        <button type="button" class="admin-btn admin-btn-save" id="adminSaveBtn">✅ บันทึกในเครื่องนี้</button>
+        <button type="button" class="admin-btn admin-btn-export" id="adminExportBtn" title="ดาวน์โหลดไฟล์ไปอัปโหลดทับบน GitHub เพื่อเผยแพร่ให้ทุกคนเห็น">💾 ดาวน์โหลดไฟล์ index.html ที่อัปเดตแล้ว</button>
+        <button type="button" class="admin-btn admin-btn-reset" id="adminResetBtn">↺ รีเซ็ตค่าเริ่มต้น</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility & Course Utility Bar -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="course-badge-top">
+        <span>รหัสวิชา: <span id="edit-course-code" data-editable="true">GER-101 การดูแลสุขภาพผู้สูงอายุ</span></span>
+        <span aria-hidden="true">|</span>
+        <span id="edit-institution-top" data-editable="true">คณะพยาบาลศาสตร์ / วิทยาศาสตร์สุขภาพ</span>
+      </div>
+      <div class="font-controls" role="group" aria-label="ปรับขนาดตัวอักษร โหมดสี และแอดมิน">
+        <span>ขนาดตัวอักษร:</span>
+        <button type="button" class="font-btn" data-font="sm" aria-label="ตัวอักษรขนาดเล็ก">ก-</button>
+        <button type="button" class="font-btn active" data-font="md" aria-label="ตัวอักษรขนาดปกติ">ก</button>
+        <button type="button" class="font-btn" data-font="lg" aria-label="ตัวอักษรขนาดใหญ่">ก+</button>
+        <span aria-hidden="true" style="margin: 0 0.25rem;">|</span>
+        <button type="button" id="themeToggleBtn" class="utility-action-btn" aria-label="สลับโหมดกลางวันหรือกลางคืน">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">โหมดกลางคืน</span>
+        </button>
+        <button type="button" id="adminToggleBtn" class="utility-action-btn" aria-label="เปิดหรือปิดโหมดแอดมิน">
+          <span id="adminIcon">🔒</span>
+          <span id="adminText">โหมดแอดมิน</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-badge" aria-hidden="true">สส</span>
-        <span class="brand-text">
-          <span class="brand-title">การดูแลสุขภาพผู้สูงอายุ</span>
-          <span class="brand-subtitle">สื่อการเรียนรู้รายวิชาสำหรับนักศึกษาและผู้ดูแล</span>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+        </span>
+        <span>
+          การดูแลสุขภาพผู้สูงอายุ
+          <span class="brand-sub">Elderly Health Care Course</span>
         </span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="เปิดหรือปิดเมนูนำทาง">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNavLinks">
+        เมนู &#9776;
       </button>
 
-      <nav class="site-nav" id="primary-nav" aria-label="เมนูหลัก">
-        <ul class="nav-list">
-          <li><a href="index.html" aria-current="page">หน้าหลัก</a></li>
-          <li><a href="lessons.html">หน่วยการเรียนรู้</a></li>
-          <li><a href="assessment.html">แบบทดสอบและกรณีศึกษา</a></li>
-          <li><a href="resources.html">แหล่งเรียนรู้และอ้างอิง</a></li>
+      <nav aria-label="เมนูหลัก">
+        <ul id="primaryNavLinks" class="nav-links">
+          <li><a href="index.html" class="active" aria-current="page">หน้าหลัก</a></li>
+          <li><a href="lessons.html">บทเรียน</a></li>
+          <li><a href="assessment.html">แบบทดสอบ &amp; เช็กลิสต์</a></li>
+          <li><a href="resources.html">เอกสารเสริม</a></li>
         </ul>
       </nav>
-
-      <div style="display: flex; align-items: center; gap: 0.4rem;">
-        <div class="font-controls" role="group" aria-label="ปรับขนาดตัวอักษร">
-          <button class="font-btn" type="button" data-font-size="sm" aria-pressed="false" title="ตัวอักษรขนาดเล็ก">ก-</button>
-          <button class="font-btn is-active" type="button" data-font-size="md" aria-pressed="true" title="ตัวอักษรขนาดปกติ">ก</button>
-          <button class="font-btn" type="button" data-font-size="lg" aria-pressed="false" title="ตัวอักษรขนาดใหญ่">ก+</button>
-        </div>
-
-        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="สลับโหมดกลางวันหรือกลางคืน">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">กลางคืน</span>
-        </button>
-      </div>
     </div>
   </header>
 
   <main id="main-content">
+    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">รายวิชาการส่งเสริมและดูแลสุขภาพผู้สูงอายุ</span>
-          <h1>เรียนรู้การดูแลผู้สูงอายุอย่างเข้าใจ ปลอดภัย และเป็นระบบ</h1>
-          <p class="hero-lead">
-            รวมเนื้อหาหลักตั้งแต่การเปลี่ยนแปลงตามวัย การประเมินสุขภาพแบบองค์รวม โภชนาการ การออกกำลังกาย
-            การป้องกันการหกล้ม การใช้ยาอย่างปลอดภัย ไปจนถึงการดูแลด้านจิตใจและผู้ดูแลในครอบครัว
+          <span class="pill-tag">สื่อการเรียนรู้ดิจิทัล • 6 หน่วยการเรียนรู้</span>
+          <h1 id="edit-hero-title" data-editable="true">รายวิชา การดูแลสุขภาพผู้สูงอายุ</h1>
+          <p class="hero-desc" id="edit-hero-desc" data-editable="true">
+            เรียนรู้หลักการดูแลสุขภาพผู้สูงอายุแบบองค์รวม ทั้งด้านร่างกาย จิตใจ สังคม โภชนาการ
+            การป้องกันการพลัดตกหกล้ม การใช้ยาอย่างปลอดภัย และการดูแลผู้ดูแล (Caregiver)
+            เพื่อยกระดับคุณภาพชีวิตผู้สูงวัยอย่างยั่งยืน
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="lessons.html">เริ่มเรียนทั้ง 6 หน่วย</a>
-            <a class="btn btn-secondary" href="assessment.html">ทำแบบทดสอบประเมินความรู้</a>
+            <a href="lessons.html" class="btn btn-primary">เริ่มเรียนเลย</a>
+            <a href="#modules" class="btn btn-outline">ดูหัวข้อบทเรียน</a>
           </div>
-          <div class="hero-banner-wrap">
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-value">6 หน่วย</span>
+              <span class="stat-label">เนื้อหาครบถ้วนเป็นลำดับขั้น</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">12 ข้อ +</span>
+              <span class="stat-label">เช็กลิสต์และแบบทดสอบทันที</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">ก- / ก+</span>
+              <span class="stat-label">ปรับขนาดตัวอักษรอ่านสบายตา</span>
+            </div>
+          </div>
+
+          <!-- ภาพตกแต่งผู้สูงอายุออกกำลังกาย -->
+          <div class="hero-banner-img">
             <img src="banner-exercise.jpg" alt="ผู้สูงอายุออกกำลังกายในสวนสาธารณะอย่างมีความสุข">
           </div>
         </div>
 
-        <aside class="hero-panel" aria-label="ภาพรวมรายวิชา">
-          <h2>โครงสร้างการเรียนรู้</h2>
-          <p class="hero-panel-sub">ออกแบบให้อ่านง่ายทั้งบนคอมพิวเตอร์ แท็บเล็ต และมือถือ</p>
-          <div class="stat-grid">
-            <div class="stat-card">
-              <span class="stat-num">6</span>
-              <span class="stat-label">หน่วยการเรียนรู้</span>
+        <aside class="hero-card" aria-label="จุดเด่นของรายวิชา">
+          <div class="hero-card-header">
+            <div class="card-icon" style="margin-bottom:0;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
             </div>
-            <div class="stat-card">
-              <span class="stat-num">10</span>
-              <span class="stat-label">ข้อแบบทดสอบ</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num">3</span>
-              <span class="stat-label">กรณีศึกษาฝึกวิเคราะห์</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-num">1</span>
-              <span class="stat-label">เช็กลิสต์ความปลอดภัยที่บ้าน</span>
+            <div>
+              <h2 style="font-size:1.12rem; margin-bottom:0.15rem;">เหมาะสำหรับใคร?</h2>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0;">นักศึกษา บุคลากร และผู้ดูแลในครอบครัว</p>
             </div>
           </div>
+          <ul class="hero-card-list">
+            <li><span class="check-dot">&#10003;</span><span>เข้าใจการเปลี่ยนแปลงตามวัยและการประเมินสุขภาพเบื้องต้น</span></li>
+            <li><span class="check-dot">&#10003;</span><span>จัดเมนูอาหารและกิจกรรมออกกำลังกายที่เหมาะกับผู้สูงอายุ</span></li>
+            <li><span class="check-dot">&#10003;</span><span>ประเมินความเสี่ยงภายในบ้านด้วยเช็กลิสต์ป้องกันการหกล้ม</span></li>
+            <li><span class="check-dot">&#10003;</span><span>ทบทวนความรู้ด้วยแบบทดสอบพร้อมเฉลยและคำอธิบายทันที</span></li>
+          </ul>
+          <a href="assessment.html#checklist" class="btn btn-secondary" style="width:100%;">ทดลองใช้เช็กลิสต์ความปลอดภัยบ้าน</a>
         </aside>
       </div>
     </section>
 
-    <!-- รวมโปรไฟล์ผู้สอนและช่องทางติดต่อรายวิชาเป็นอันเดียวกัน -->
-    <div class="container">
-      <section class="instructor-unified-card" aria-label="ข้อมูลผู้สอนและช่องทางติดต่อรายวิชา">
-        <div class="instructor-top">
-          <img src="instructor.jpg" alt="อาจารย์นพมาศ ร่มเกตุ" class="instructor-photo">
-          <div class="instructor-details">
-            <span class="instructor-role-badge">👩‍🏫 ข้อมูลผู้สอนและช่องทางติดต่อรายวิชา</span>
-            <h2>อาจารย์นพมาศ ร่มเกตุ</h2>
-            <ul class="instructor-meta-list">
-              <li><strong>อาจารย์ผู้สอน:</strong> อาจารย์นพมาศ ร่มเกตุ</li>
-              <li><strong>หน่วยงาน:</strong> [ระบุภาควิชา / คณะ / สถาบัน]</li>
-              <li><strong>อีเมลติดต่อ:</strong> [example@university.ac.th]</li>
-              <li><strong>รายวิชา:</strong> การดูแลสุขภาพผู้สูงอายุ</li>
-            </ul>
-          </div>
-        </div>
-        <div class="medical-disclaimer-box">
-          <strong>หมายเหตุ:</strong> เนื้อหาบนเว็บไซต์นี้จัดทำขึ้นเพื่อการศึกษาเบื้องต้น หากผู้สูงอายุมีอาการเจ็บป่วยเฉียบพลันควรปรึกษาแพทย์หรือโทรสายด่วนการแพทย์ฉุกเฉิน <strong>1669</strong>
-        </div>
-      </section>
-    </div>
-
+    <!-- Course Overview & Learning Objectives -->
     <section class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>หน่วยการเรียนรู้ทั้ง 6 หน่วย</h2>
-          <p class="section-lead">เลือกศึกษาทีละหน่วย หรือกดปุ่มเพื่อเปิดอ่านเนื้อหาโดยละเอียดในหน้าหน่วยการเรียนรู้</p>
+        <div class="section-header center">
+          <h2>วัตถุประสงค์การเรียนรู้ (Course Objectives)</h2>
+          <p>เมื่อศึกษาครบทั้ง 6 หน่วยการเรียนรู้ ผู้เรียนจะสามารถนำองค์ความรู้ไปประยุกต์ใช้ดูแลผู้สูงอายุได้อย่างถูกต้องและปลอดภัย</p>
         </div>
 
-        <!-- ภาพประกอบสาระสุขภาพ 2 ด้านสำคัญ -->
-        <div class="health-showcase-grid">
-          <article class="showcase-card">
-            <img src="food-healthy.jpg" alt="อาหารเพื่อสุขภาพสำหรับผู้สูงอายุ ข้าวกล้อง ปลา และผักสด">
-            <div class="showcase-caption">
-              <h3>🥗 โภชนาการสมวัยและอาหารย่อยง่าย</h3>
-              <p>จัดสมดุลสารอาหารครบ 5 หมู่ เน้นโปรตีนคุณภาพดีจากเนื้อปลา ไข่ ผักหลากสี และลดอาหารรสจัด</p>
-            </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">1</div>
+            <h3>อธิบายการเปลี่ยนแปลงตามวัย</h3>
+            <p>เข้าใจการเปลี่ยนแปลงทางกาย จิตใจ และสังคมของผู้สูงอายุ เพื่อสังเกตอาการผิดปกติได้ตั้งแต่ระยะเริ่มต้น</p>
           </article>
-
-          <article class="showcase-card">
-            <img src="health-check.jpg" alt="การตรวจเช็กสุขภาพและวัดความดันโลหิตผู้สูงอายุที่บ้าน">
-            <div class="showcase-caption">
-              <h3>🩺 การติดตามและประเมินสุขภาพสม่ำเสมอ</h3>
-              <p>เฝ้าระวังสัญญาณชีพ ตรวจวัดความดันโลหิต ดูแลการใช้ยาอย่างถูกต้อง และสังเกตความผิดปกติตั้งแต่ระยะเริ่มต้น</p>
-            </div>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">2</div>
+            <h3>วางแผนส่งเสริมสุขภาพ</h3>
+            <p>จัดโภชนาการที่เหมาะสม การออกกำลังกายที่ปลอดภัย และการดูแลกิจวัตรประจำวันได้อย่างถูกหลัก</p>
           </article>
-        </div>
-
-        <div class="unit-grid">
-          <article class="unit-card">
-            <span class="unit-tag">หน่วยที่ 1</span>
-            <h3>การเปลี่ยนแปลงตามวัยและการประเมินผู้สูงอายุ</h3>
-            <p>เข้าใจการเปลี่ยนแปลงทางร่างกาย จิตใจ และสังคม พร้อมหลักการประเมินผู้สูงอายุแบบองค์รวม (CGA)</p>
-            <a class="card-link" href="lessons.html#unit-1">อ่านหน่วยที่ 1</a>
+          <article class="card">
+            <div class="card-icon warm" aria-hidden="true">3</div>
+            <h3>ป้องกันความเสี่ยงและดูแลโรค</h3>
+            <p>ปรับสภาพแวดล้อมลดการพลัดตกหกล้ม รวมถึงดูแลผู้สูงอายุที่มีโรคเรื้อรังและการใช้ยาอย่างปลอดภัย</p>
           </article>
-
-          <article class="unit-card">
-            <span class="unit-tag">หน่วยที่ 2</span>
-            <h3>โภชนาการ การดื่มน้ำ และสุขภาพช่องปาก</h3>
-            <p>วางแผนมื้ออาหารที่เหมาะสม ป้องกันภาวะขาดสารอาหาร ภาวะขาดน้ำ และปัญหาการเคี้ยวกลืน</p>
-            <a class="card-link" href="lessons.html#unit-2">อ่านหน่วยที่ 2</a>
-          </article>
-
-          <article class="unit-card">
-            <span class="unit-tag">หน่วยที่ 3</span>
-            <h3>การออกกำลังกายและการเคลื่อนไหวอย่างปลอดภัย</h3>
-            <p>แนวทางฝึกความแข็งแรงของกล้ามเนื้อ การทรงตัว และความยืดหยุ่นเพื่อลดความเสี่ยงการพลัดตกหกล้ม</p>
-            <a class="card-link" href="lessons.html#unit-3">อ่านหน่วยที่ 3</a>
-          </article>
-
-          <article class="unit-card">
-            <span class="unit-tag">หน่วยที่ 4</span>
-            <h3>การจัดการโรคเรื้อรังและการใช้ยาอย่างปลอดภัย</h3>
-            <p>หลักการใช้ยาหลายขนานอย่างระมัดระวัง การเฝ้าระวังอาการไม่พึงประสงค์ และการติดตามอาการสำคัญ</p>
-            <a class="card-link" href="lessons.html#unit-4">อ่านหน่วยที่ 4</a>
-          </article>
-
-          <article class="unit-card">
-            <span class="unit-tag">หน่วยที่ 5</span>
-            <h3>สุขภาพจิต ภาวะสมองเสื่อม และภาวะซึมเศร้า</h3>
-            <p>แยกแยะอาการหลงลืมตามวัยกับสัญญาณเตือนภาวะสมองเสื่อม พร้อมแนวทางสื่อสารอย่างเห็นอกเห็นใจ</p>
-            <a class="card-link" href="lessons.html#unit-5">อ่านหน่วยที่ 5</a>
-          </article>
-
-          <article class="unit-card">
-            <span class="unit-tag">หน่วยที่ 6</span>
-            <h3>การจัดสภาพแวดล้อมและการดูแลผู้ดูแล</h3>
-            <p>ปรับบ้านให้ปลอดภัยสำหรับผู้สูงอายุ ร่วมกับการป้องกันภาวะเหนื่อยล้าของผู้ดูแลในครอบครัว</p>
-            <a class="card-link" href="lessons.html#unit-6">อ่านหน่วยที่ 6</a>
+          <article class="card">
+            <div class="card-icon warm" aria-hidden="true">4</div>
+            <h3>สื่อสารและดูแลอย่างยั่งยืน</h3>
+            <p>เข้าใจภาวะสมองเสื่อม สิทธิผู้สูงอายุ และวิธีป้องกันภาวะหมดไฟของผู้ดูแล (Caregiver Burnout)</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
+    <!-- Course Modules (6 Units + เนื้อหาเพิ่มเติมจากอาจารย์) -->
+    <section id="modules" class="section section-alt">
       <div class="container">
-        <div class="section-head">
-          <h2>เช็กลิสต์สำรวจความปลอดภัยในบ้าน</h2>
-          <p class="section-lead">ลองประเมินสภาพแวดล้อมพื้นฐานในบ้านของผู้สูงอายุ ระบบจะบันทึกความคืบหน้าไว้ในเบราว์เซอร์ของคุณ</p>
+        <div class="section-header">
+          <h2>ภาพรวมหน่วยการเรียนรู้ (6 หน่วย)</h2>
+          <p>คลิกเลือกหน่วยการเรียนรู้ที่สนใจเพื่ออ่านสรุปสาระสำคัญและแนวทางปฏิบัติ</p>
         </div>
 
-        <div class="checklist-box">
-          <div class="checklist-header">
-            <p class="checklist-score" id="checklist-score">ผ่านเกณฑ์แล้ว 0 จาก 6 รายการ</p>
-            <button class="btn btn-outline btn-sm" type="button" id="reset-checklist">ล้างการติ๊กทั้งหมด</button>
+        <!-- ภาพตกแต่งประกอบการเรียนรู้ 2 ด้าน -->
+        <div class="health-photo-grid">
+          <div class="health-photo-card">
+            <img src="food-healthy.jpg" alt="โภชนาการและอาหารเพื่อสุขภาพสำหรับผู้สูงอายุ">
+            <div class="health-photo-caption">
+              <strong>🥗 โภชนาการสมวัยและอาหารย่อยง่าย</strong>
+              จัดสมดุลสารอาหารครบ 5 หมู่ โปรตีนคุณภาพดีจากปลาและไข่ พร้อมผักหลากสี
+            </div>
+          </div>
+          <div class="health-photo-card">
+            <img src="health-check.jpg" alt="การตรวจเช็กสุขภาพและวัดความดันโลหิตผู้สูงอายุที่บ้าน">
+            <div class="health-photo-caption">
+              <strong>🩺 การดูแลสุขภาพและติดตามสัญญาณชีพ</strong>
+              ตรวจวัดความดันโลหิต ดูแลการใช้ยาอย่างถูกต้อง และเฝ้าระวังอาการผิดปกติอย่างใกล้ชิด
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="unit-badge">หน่วยที่ 1</span>
+            <h3>การเปลี่ยนแปลงทางร่างกาย จิตใจ และสังคมในผู้สูงอายุ</h3>
+            <p>ทบทวนการเสื่อมถอยตามธรรมชาติของระบบอวัยวะ ความเปลี่ยนแปลงด้านอารมณ์ บทบาททางสังคม และสัญญาณเตือนที่ควรพบแพทย์</p>
+            <a href="lessons.html#unit-1" class="card-link">เข้าสู่บทเรียน &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="unit-badge">หน่วยที่ 2</span>
+            <h3>โภชนาการและการออกกำลังกายที่เหมาะสม</h3>
+            <p>หลักการจัดอาหารครบ 5 หมู่ที่ย่อยง่าย โปรตีนและแคลเซียมที่เพียงพอ การดื่มน้ำ และการออกกำลังกายเพิ่มความยืดหยุ่นและการทรงตัว</p>
+            <a href="lessons.html#unit-2" class="card-link">เข้าสู่บทเรียน &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="unit-badge">หน่วยที่ 3</span>
+            <h3>การดูแลกิจวัตรประจำวันและการจัดสภาพแวดล้อมเพื่อป้องกันการหกล้ม</h3>
+            <p>การช่วยเหลือกิจวัตรประจำวัน (ADL) การจัดแสงสว่าง ราวจับ พื้นกันลื่น และการจัดห้องน้ำและทางเดินให้ปลอดภัย</p>
+            <a href="lessons.html#unit-3" class="card-link">เข้าสู่บทเรียน &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="unit-badge">หน่วยที่ 4</span>
+            <h3>การดูแลผู้สูงอายุที่มีโรคเรื้อรังและการใช้ยาอย่างปลอดภัย</h3>
+            <p>การติดตามความดันโลหิต เบาหวาน ภาวะแทรกซ้อน หลักการบริหารยา 5 ถูก และข้อควรระวังการใช้ยาหลายชนิดร่วมกัน</p>
+            <a href="lessons.html#unit-4" class="card-link">เข้าสู่บทเรียน &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="unit-badge">หน่วยที่ 5</span>
+            <h3>การดูแลสุขภาพจิต ภาวะสมองเสื่อม และการสื่อสารอย่างเข้าใจ</h3>
+            <p>การสังเกตภาวะซึมเศร้าในผู้สูงอายุ การรับมือภาวะสมองเสื่อม และเทคนิคการสื่อสารด้วยความเคารพและใจเย็น</p>
+            <a href="lessons.html#unit-5" class="card-link">เข้าสู่บทเรียน &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="unit-badge">หน่วยที่ 6</span>
+            <h3>การดูแลระยะยาว สิทธิผู้สูงอายุ และการดูแลสุขภาพของผู้ดูแล</h3>
+            <p>ระบบการดูแลระยะยาว (Long-Term Care) สิทธิตามกฎหมาย เบี้ยยังชีพ และการจัดการความเครียดของผู้ดูแล (Caregiver)</p>
+            <a href="lessons.html#unit-6" class="card-link">เข้าสู่บทเรียน &rarr;</a>
+          </article>
+        </div>
+
+        <!-- ส่วนเนื้อหาการเรียนการสอนเพิ่มเติม (อาจารย์เพิ่ม/แก้ไขได้เองในโหมดแอดมิน) -->
+        <div style="margin-top: 3rem;">
+          <div class="section-header">
+            <h2>📚 เนื้อหาการเรียนการสอนและสื่อเสริมเพิ่มเติม</h2>
+            <p>เอกสารประกอบการบรรยาย วิดีโอสาธิต และหัวข้อเรียนรู้เพิ่มเติมจากอาจารย์ผู้สอน</p>
           </div>
 
-          <ul class="checklist-list" id="safety-checklist">
-            <li class="checklist-item">
-              <input type="checkbox" id="chk-1" data-check-id="chk-1">
-              <label for="chk-1">ทางเดินในบ้านโล่ง ไม่มีสายไฟ พรมเช็ดเท้าลื่น หรือสิ่งของกีดขวาง</label>
-            </li>
-            <li class="checklist-item">
-              <input type="checkbox" id="chk-2" data-check-id="chk-2">
-              <label for="chk-2">ห้องน้ำมีแผ่นกันลื่น ราวจับพยุงตัว และแยกส่วนเปียกกับส่วนแห้งชัดเจน</label>
-            </li>
-            <li class="checklist-item">
-              <input type="checkbox" id="chk-3" data-check-id="chk-3">
-              <label for="chk-3">มีแสงสว่างเพียงพอ โดยเฉพาะบริเวณบันได ทางเดินไปห้องน้ำ และหัวเตียงในเวลากลางคืน</label>
-            </li>
-            <li class="checklist-item">
-              <input type="checkbox" id="chk-4" data-check-id="chk-4">
-              <label for="chk-4">จัดเก็บยาแยกเป็นมื้อชัดเจน มีฉลากอ่านง่าย และตรวจสอบวันหมดอายุสม่ำเสมอ</label>
-            </li>
-            <li class="checklist-item">
-              <input type="checkbox" id="chk-5" data-check-id="chk-5">
-              <label for="chk-5">รองเท้าที่ใช้ในบ้านและนอกบ้านพื้นไม่สึก มีความกระชับ ไม่หลวมหรือส้นสูง</label>
-            </li>
-            <li class="checklist-item">
-              <input type="checkbox" id="chk-6" data-check-id="chk-6">
-              <label for="chk-6">มีเบอร์โทรศัพท์ฉุกเฉินของญาติ โรงพยาบาลใกล้บ้าน และสายด่วน 1669 ติดไว้ในจุดที่เห็นง่าย</label>
-            </li>
-          </ul>
+          <!-- ฟอร์มสำหรับแอดมินเพิ่มเนื้อหาใหม่ -->
+          <div class="admin-add-lesson-box" id="adminAddLessonBox">
+            <h3 style="margin-bottom: 1rem; color: #0d9488;">➕ เพิ่มเนื้อหาการเรียนการสอน / สื่อประกอบใหม่</h3>
+            <form id="addCustomLessonForm">
+              <div class="admin-form-grid">
+                <div>
+                  <label for="lessonTagInput" style="display:block; font-weight:600; margin-bottom:0.3rem;">ป้ายกำกับ / หมวดหมู่</label>
+                  <select id="lessonTagInput" class="admin-select">
+                    <option value="บทเรียนเพิ่มเติม">บทเรียนเพิ่มเติม</option>
+                    <option value="เอกสารประกอบการสอน">เอกสารประกอบการสอน</option>
+                    <option value="วิดีโอสาธิต / สื่อมัลติมีเดีย">วิดีโอสาธิต / สื่อมัลติมีเดีย</option>
+                    <option value="ประกาศ / การบ้าน">ประกาศ / การบ้าน</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="lessonTitleInput" style="display:block; font-weight:600; margin-bottom:0.3rem;">หัวข้อเนื้อหา *</label>
+                  <input type="text" id="lessonTitleInput" class="admin-input" placeholder="เช่น การฝึกการทรงตัวเพื่อป้องกันการหกล้ม" required>
+                </div>
+                <div>
+                  <label for="lessonLinkInput" style="display:block; font-weight:600; margin-bottom:0.3rem;">ลิงก์เอกสาร / วิดีโอ (ถ้ามี)</label>
+                  <input type="url" id="lessonLinkInput" class="admin-input" placeholder="https://...">
+                </div>
+              </div>
+              <div style="margin-bottom: 1rem;">
+                <label for="lessonDescInput" style="display:block; font-weight:600; margin-bottom:0.3rem;">รายละเอียดเนื้อหา *</label>
+                <textarea id="lessonDescInput" class="admin-textarea" placeholder="พิมพ์สรุปเนื้อหา คำอธิบาย หรือคำแนะนำสำหรับผู้เรียน..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">➕ เพิ่มเนื้อหานี้ลงหน้าเว็บ</button>
+            </form>
+          </div>
+
+          <!-- พื้นที่แสดงการ์ดเนื้อหาที่อาจารย์เพิ่มไว้ -->
+          <div class="grid-3" id="customLessonsGrid">
+            <article class="card" data-custom-id="default-1">
+              <span class="unit-badge">เอกสารประกอบการสอน</span>
+              <h3>คู่มือการประเมินความเสี่ยงการพลัดตกหกล้มในผู้สูงอายุ</h3>
+              <p>สรุปขั้นตอนการคัดกรองความเสี่ยงการหกล้มเบื้องต้น (Thai-FRAT) และแนวทางการปรับสภาพแวดล้อมในบ้านสำหรับผู้ดูแล</p>
+              <a href="assessment.html#checklist" class="card-link">เปิดดูแบบประเมิน &rarr;</a>
+              <button type="button" class="custom-lesson-delete-btn" onclick="removeCustomLesson(this)">🗑️ ลบรายการนี้</button>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- QR Code ส่วนเดียวของหน้าเว็บ -->
-    <section class="section qr-section" id="qrcode">
+    <!-- Interactive Tools Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header center">
+          <h2>เครื่องมือช่วยเรียนและการประเมินผล</h2>
+          <p>ฝึกประเมินสภาพแวดล้อมจริงและทดสอบความเข้าใจหลังศึกษาบทเรียน</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <h3>เช็กลิสต์ประเมินความปลอดภัยภายในบ้าน</h3>
+            <p>ตรวจสอบจุดเสี่ยงพลัดตกหกล้มในห้องน้ำ ห้องนอน ทางเดิน และแสงสว่าง พร้อมแถบคะแนนความพร้อมและคำแนะนำปรับปรุงทันที</p>
+            <div style="margin-top:1rem;">
+              <a href="assessment.html#checklist" class="btn btn-primary btn-sm">เปิดเช็กลิสต์ประเมินบ้าน</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon warm" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <h3>แบบทดสอบวัดความรู้ท้ายบทเรียน (Quiz)</h3>
+            <p>แบบทดสอบปรนัยครอบคลุมทั้ง 6 หน่วยการเรียนรู้ ตรวจคะแนนอัตโนมัติพร้อมคำอธิบายเฉลยละเอียดทุกข้อ</p>
+            <div style="margin-top:1rem;">
+              <a href="assessment.html#quiz" class="btn btn-secondary btn-sm">เริ่มทำแบบทดสอบ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QR Code Share Section (ชุดเดียวของหน้าเว็บ) -->
+    <section id="qrcode" class="section section-alt">
       <div class="container">
         <div class="qr-card">
-          <div class="qr-text">
-            <span class="eyebrow">QR Code สำหรับเข้าถึงเว็บไซต์</span>
-            <h2>สแกนเพื่อเปิดหน้าเว็บไซต์การดูแลสุขภาพผู้สูงอายุ</h2>
-            <p>
-              ใช้ภาพ QR Code นี้สำหรับแปะในเอกสารประกอบการสอน สไลด์บรรยาย หรือแชร์ให้นักศึกษาและผู้ดูแล
-              สแกนผ่านกล้องโทรศัพท์มือถือได้ทันที (ทำงานแบบออฟไลน์ในตัว ไม่ต้องพึ่งบริการภายนอก)
-            </p>
-            <p class="qr-url-display" id="qr-url-text">https://nopamasro-coder.github.io/Health-Elderly/</p>
-            <div class="qr-actions">
-              <button class="btn btn-primary" type="button" id="download-qr-btn">ดาวน์โหลดภาพ QR Code (.PNG)</button>
-              <button class="btn btn-outline" type="button" id="copy-url-btn">คัดลอกลิงก์เว็บไซต์</button>
+          <div class="qr-grid">
+            <div id="siteQrContainer" class="qr-box" aria-label="QR Code สำหรับเปิดเว็บไซต์รายวิชา การดูแลสุขภาพผู้สูงอายุ"></div>
+            <div>
+              <span class="unit-badge">สแกนเพื่อเปิดบนมือถือ (Offline QR)</span>
+              <h2 style="font-size:1.45rem; color:var(--primary-dark); margin-bottom:0.45rem;">QR Code เข้าถึงเว็บไซต์รายวิชา</h2>
+              <p style="color:var(--text-muted); margin-bottom:0;">
+                ใช้กล้องมือถือหรือแอปสแกน QR Code เพื่อเปิดหน้าเว็บไซต์นี้ได้ทันที เหมาะสำหรับแจกผู้เรียน ผู้ดูแล หรือติดไว้ในเอกสารประกอบการสอน
+              </p>
+              <div id="qrUrlText" class="qr-url-box">https://nopamasro-coder.github.io/Health-Elderly/</div>
+              <div class="qr-actions no-print">
+                <button type="button" id="qrCopyBtn" class="btn btn-primary btn-sm">คัดลอกลิงก์</button>
+                <button type="button" id="qrDownloadBtn" class="btn btn-outline btn-sm">ดาวน์โหลด QR (SVG)</button>
+                <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">พิมพ์หน้านี้</button>
+              </div>
+              <div id="qrStatusMsg" class="qr-status" aria-live="polite"></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="qr-preview" aria-label="ภาพ QR Code ของเว็บไซต์">
-            <div id="qr-canvas-wrap"></div>
-            <span class="qr-caption">สแกนด้วยกล้องมือถือหรือแอป LINE</span>
+    <!-- Instructor Info (รวมโปรไฟล์ผู้สอนและช่องทางติดต่อรายวิชาเป็นอันเดียวกัน และแก้ไขได้ในโหมดแอดมิน) -->
+    <section class="section">
+      <div class="container">
+        <div class="instructor-unified-card">
+          <div class="instructor-flex">
+            <img src="instructor.jpg" alt="อาจารย์นพมาศ ร่มเกตุ" class="instructor-avatar-img">
+            <div class="instructor-body">
+              <span class="unit-badge">ข้อมูลผู้สอนและช่องทางติดต่อรายวิชา</span>
+              <h3 id="edit-instructor-name" data-editable="true">อาจารย์นพมาศ ร่มเกตุ</h3>
+              <p class="instructor-meta">
+                <strong>อาจารย์ผู้สอน:</strong> <span id="edit-instructor-subname" data-editable="true">อาจารย์นพมาศ ร่มเกตุ</span> •
+                <strong>หน่วยงาน:</strong> <span id="edit-department" data-editable="true">[คลิกในโหมดแอดมินเพื่อระบุภาควิชา / คณะ / สถาบัน]</span><br>
+                <strong>อีเมลติดต่อ:</strong> <span id="edit-email" data-editable="true">[example@university.ac.th]</span>
+              </p>
+              <div class="instructor-note">
+                <strong>หมายเหตุ:</strong> เนื้อหาบนเว็บไซต์นี้จัดทำขึ้นเพื่อการศึกษาเบื้องต้น หากผู้สูงอายุมีอาการเจ็บป่วยเฉียบพลันควรปรึกษาแพทย์หรือโทรสายด่วนการแพทย์ฉุกเฉิน <strong>1669</strong>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <p class="footer-title">สื่อการเรียนรู้รายวิชา การดูแลสุขภาพผู้สูงอายุ</p>
-        <p class="footer-copy">จัดทำโดย อาจารย์นพมาศ ร่มเกตุ — พัฒนาเพื่อการเรียนการสอนและการส่งเสริมสุขภาพผู้สูงอายุ</p>
-        <!-- ตัวนับสถิติจำนวนผู้เข้าเยี่ยมชมเว็บไซต์ -->
-        <div class="visitor-counter-badge" aria-label="สถิติผู้เข้าเยี่ยมชมเว็บไซต์">
-          <span>👁️ จำนวนผู้เข้าเยี่ยมชมเว็บไซต์:</span>
-          <span class="visitor-count-num" id="visitor-count">กำลังโหลด...</span>
-          <span>ครั้ง</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>รายวิชา การดูแลสุขภาพผู้สูงอายุ</h3>
+          <p>สื่อการเรียนรู้เพื่อส่งเสริมความเข้าใจในการดูแลผู้สูงอายุอย่างถูกต้อง ปลอดภัย และเปี่ยมด้วยความใส่ใจ โดย อาจารย์นพมาศ ร่มเกตุ</p>
+        </div>
+        <div>
+          <h4>เมนูลัด</h4>
+          <ul>
+            <li><a href="index.html">หน้าหลัก</a></li>
+            <li><a href="lessons.html">คลังบทเรียน 6 หน่วย</a></li>
+            <li><a href="assessment.html#checklist">เช็กลิสต์ป้องกันการหกล้ม</a></li>
+            <li><a href="assessment.html#quiz">แบบทดสอบวัดความรู้</a></li>
+            <li><a href="resources.html">เอกสารเสริมและสายด่วน</a></li>
+            <li><a href="index.html#qrcode">QR Code เข้าถึงเว็บไซต์</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>สายด่วนสำคัญ</h4>
+          <ul>
+            <li>การแพทย์ฉุกเฉิน: <strong>1669</strong></li>
+            <li>ศูนย์ช่วยเหลือสังคม: <strong>1300</strong></li>
+            <li>สายด่วนสุขภาพจิต: <strong>1323</strong></li>
+            <li>สายด่วน สปสช. (สิทธิบัตรทอง): <strong>1330</strong></li>
+          </ul>
         </div>
       </div>
-      <div class="footer-nav">
-        <a href="lessons.html">หน่วยการเรียนรู้</a>
-        <a href="assessment.html">แบบทดสอบ</a>
-        <a href="resources.html">แหล่งอ้างอิง</a>
-        <a href="#qrcode">QR Code</a>
+      <div class="footer-bottom">
+        <span>&copy; 2026 รายวิชา การดูแลสุขภาพผู้สูงอายุ • อาจารย์นพมาศ ร่มเกตุ</span>
+        <span class="visitor-stat-pill" aria-label="สถิติผู้เข้าเยี่ยมชมเว็บไซต์">
+          👁️ ผู้เข้าเยี่ยมชมเว็บไซต์: <strong id="visitorCountDisplay">...</strong> ครั้ง
+        </span>
       </div>
     </div>
   </footer>
 
-  <!-- ผู้ช่วยตอบคำถามรายวิชา (ทำงานแบบออฟไลน์ในตัว) -->
-  <div class="chatbot-widget" id="chatbot-widget">
-    <section class="chatbot-panel" id="chatbot-panel" aria-label="ผู้ช่วยตอบคำถามรายวิชา" hidden>
-      <header class="chatbot-header">
-        <div>
-          <h2 class="chatbot-title">ผู้ช่วยตอบคำถามรายวิชา</h2>
-          <p class="chatbot-sub">ถามเนื้อหาทั้ง 6 หน่วยการเรียนรู้ได้ทันที</p>
-        </div>
-        <button class="chatbot-close" type="button" id="chatbot-close" aria-label="ปิดหน้าต่างแชท">&times;</button>
-      </header>
-
-      <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite">
-        <div class="chat-msg chat-msg-bot">
-          สวัสดีครับ ผมเป็นผู้ช่วยตอบคำถามรายวิชา <strong>การดูแลสุขภาพผู้สูงอายุ</strong> ของ อาจารย์นพมาศ ร่มเกตุ
-          พิมพ์คำถามหรือกดเลือกหัวข้อที่สนใจด้านล่างได้เลยครับ
-        </div>
-      </div>
-
-      <div class="chatbot-chips" id="chatbot-chips" aria-label="คำถามแนะนำ">
-        <button class="chip-btn" type="button" data-q="ป้องกันการหกล้มทำอย่างไร">ป้องกันการหกล้ม</button>
-        <button class="chip-btn" type="button" data-q="โภชนาการผู้สูงอายุ">โภชนาการและดื่มน้ำ</button>
-        <button class="chip-btn" type="button" data-q="ออกกำลังกายผู้สูงอายุ">การออกกำลังกาย</button>
-        <button class="chip-btn" type="button" data-q="การใช้ยาหลายขนาน">การใช้ยาอย่างปลอดภัย</button>
-        <button class="chip-btn" type="button" data-q="ภาวะสมองเสื่อมกับหลงลืมต่างกันอย่างไร">ภาวะสมองเสื่อม</button>
-      </div>
-
-      <form class="chatbot-form" id="chatbot-form">
-        <label class="sr-only" for="chatbot-input">พิมพ์คำถามของคุณ</label>
-        <input class="chatbot-input" id="chatbot-input" type="text" placeholder="พิมพ์คำถาม เช่น วิธีป้องกันการหกล้ม..." autocomplete="off">
-        <button class="chatbot-send" type="submit">ส่ง</button>
-      </form>
-    </section>
-
-    <button class="chatbot-fab" type="button" id="chatbot-fab" aria-expanded="false" aria-controls="chatbot-panel">
-      <span class="chatbot-fab-icon" aria-hidden="true">?</span>
-      <span class="chatbot-fab-text">ถาม-ตอบเนื้อหา</span>
-    </button>
-  </div>
-
-  <script src="js/main.js"></script>
   <script src="js/qrcode.js"></script>
   <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
   <script>
-    // 1. สคริปต์ควบคุมโหมดกลางวัน / กลางคืน
+    // 1. ระบบสลับโหมดกลางวัน / กลางคืน
     (function () {
       const themeBtn = document.getElementById('themeToggleBtn');
       const themeIcon = document.getElementById('themeIcon');
-      const themeLabel = document.getElementById('themeLabel');
-      const htmlElement = document.documentElement;
+      const themeText = document.getElementById('themeText');
+      const rootEl = document.documentElement;
 
-      function applyTheme(theme) {
-        htmlElement.setAttribute('data-theme', theme);
-        localStorage.setItem('elderly-health-theme', theme);
+      function setTheme(theme) {
+        rootEl.setAttribute('data-theme', theme);
+        localStorage.setItem('elderly-course-theme', theme);
         if (theme === 'dark') {
           themeIcon.textContent = '☀️';
-          themeLabel.textContent = 'กลางวัน';
+          themeText.textContent = 'โหมดกลางวัน';
         } else {
           themeIcon.textContent = '🌙';
-          themeLabel.textContent = 'กลางคืน';
+          themeText.textContent = 'โหมดกลางคืน';
         }
       }
 
-      const savedTheme = localStorage.getItem('elderly-health-theme') || 'light';
-      applyTheme(savedTheme);
+      const savedTheme = localStorage.getItem('elderly-course-theme') || 'light';
+      setTheme(savedTheme);
 
       if (themeBtn) {
         themeBtn.addEventListener('click', function () {
-          const current = htmlElement.getAttribute('data-theme');
-          applyTheme(current === 'dark' ? 'light' : 'dark');
+          const nextTheme = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          setTheme(nextTheme);
         });
       }
     })();
 
-    // 2. สคริปต์นับจำนวนผู้เข้าเยี่ยมชมเว็บไซต์ (Real-time + สำรองแบบออฟไลน์)
+    // 2. ระบบนับจำนวนผู้เข้าเยี่ยมชมเว็บไซต์
     (function () {
-      const countEl = document.getElementById('visitor-count');
+      const countEl = document.getElementById('visitorCountDisplay');
       if (!countEl) return;
 
-      fetch('https://api.counterapi.dev/v1/nopamasro-health-elderly/visits/up')
+      fetch('https://api.counterapi.dev/v1/nopamasro-coder-health-elderly/visits/up')
         .then(function (res) { return res.json(); })
         .then(function (data) {
           if (data && typeof data.count === 'number') {
             countEl.textContent = data.count.toLocaleString('th-TH');
-            localStorage.setItem('cached_visitor_count', data.count);
+            localStorage.setItem('health_elderly_visits', data.count);
           } else {
-            throw new Error('Invalid response');
+            throw new Error('Fallback');
           }
         })
         .catch(function () {
-          // กรณีไม่มีอินเทอร์เน็ตหรือ API ขัดข้อง ให้แสดงค่าล่าสุดที่บันทึกไว้ในเครื่อง
-          let localCount = parseInt(localStorage.getItem('cached_visitor_count') || '1', 10);
-          localCount += 1;
-          localStorage.setItem('cached_visitor_count', localCount);
-          countEl.textContent = localCount.toLocaleString('th-TH');
+          let visits = parseInt(localStorage.getItem('health_elderly_visits') || '1', 10);
+          visits += 1;
+          localStorage.setItem('health_elderly_visits', visits);
+          countEl.textContent = visits.toLocaleString('th-TH');
         });
     })();
+
+    // 3. ระบบโหมดแอดมิน (Admin Mode) แก้ไขข้อมูลและเพิ่มเนื้อหาการสอน
+    (function () {
+      const ADMIN_PASS = "1234"; // เปลี่ยนรหัสผ่านแอดมินตรงนี้ได้
+      const adminToggleBtn = document.getElementById('adminToggleBtn');
+      const adminIcon = document.getElementById('adminIcon');
+      const adminText = document.getElementById('adminText');
+      const adminSaveBtn = document.getElementById('adminSaveBtn');
+      const adminExportBtn = document.getElementById('adminExportBtn');
+      const adminResetBtn = document.getElementById('adminResetBtn');
+      const addForm = document.getElementById('addCustomLessonForm');
+      const lessonsGrid = document.getElementById('customLessonsGrid');
+      const editables = document.querySelectorAll('[data-editable="true"]');
+
+      // โหลดข้อมูลข้อความที่เคยแก้ไขไว้ในเครื่อง
+      const savedEdits = JSON.parse(localStorage.getItem('elderly_admin_edits') || '{}');
+      editables.forEach(function (el) {
+        if (el.id && savedEdits[el.id]) {
+          el.innerHTML = savedEdits[el.id];
+        }
+      });
+
+      // โหลดรายการบทเรียนเพิ่มเติมที่เคยบันทึกไว้
+      const savedLessonsHTML = localStorage.getItem('elderly_custom_lessons_html');
+      if (savedLessonsHTML !== null && lessonsGrid) {
+        lessonsGrid.innerHTML = savedLessonsHTML;
+      }
+
+      function enableAdminMode(enabled) {
+        if (enabled) {
+          document.body.classList.add('admin-mode');
+          adminToggleBtn.classList.add('is-admin-active');
+          adminIcon.textContent = '🔓';
+          adminText.textContent = 'ออกจากแอดมิน';
+          editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+        } else {
+          document.body.classList.remove('admin-mode');
+          adminToggleBtn.classList.remove('is-admin-active');
+          adminIcon.textContent = '🔒';
+          adminText.textContent = 'โหมดแอดมิน';
+          editables.forEach(el => el.removeAttribute('contenteditable'));
+        }
+      }
+
+      adminToggleBtn.addEventListener('click', function () {
+        if (document.body.classList.contains('admin-mode')) {
+          enableAdminMode(false);
+        } else {
+          const inputPass = prompt('กรุณากรอกรหัสผ่านผู้ดูแลระบบ (รหัสเริ่มต้น: 1234):');
+          if (inputPass === ADMIN_PASS) {
+            enableAdminMode(true);
+          } else if (inputPass !== null) {
+            alert('รหัสผ่านไม่ถูกต้องครับ');
+          }
+        }
+      });
+
+      // บันทึกการเปลี่ยนแปลงลงในเบราว์เซอร์เครื่องนี้
+      function saveAllChanges() {
+        const edits = {};
+        editables.forEach(function (el) {
+          if (el.id) {
+            edits[el.id] = el.innerHTML;
+          }
+        });
+        localStorage.setItem('elderly_admin_edits', JSON.stringify(edits));
+        if (lessonsGrid) {
+          localStorage.setItem('elderly_custom_lessons_html', lessonsGrid.innerHTML);
+        }
+      }
+
+      adminSaveBtn.addEventListener('click', function () {
+        saveAllChanges();
+        alert('บันทึกการเปลี่ยนแปลงในเครื่องนี้เรียบร้อยแล้วครับ!\n(หากต้องการให้คนอื่นเห็นบน GitHub Pages ด้วย กรุณากดปุ่ม "ดาวน์โหลดไฟล์ index.html ที่อัปเดตแล้ว" แล้วนำไปอัปโหลดทับบน GitHub)');
+      });
+
+      // เพิ่มเนื้อหาการเรียนการสอนใหม่
+      if (addForm) {
+        addForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const tag = document.getElementById('lessonTagInput').value;
+          const title = document.getElementById('lessonTitleInput').value.trim();
+          const link = document.getElementById('lessonLinkInput').value.trim();
+          const desc = document.getElementById('lessonDescInput').value.trim();
+
+          if (!title || !desc) return;
+
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.setAttribute('data-custom-id', 'custom-' + Date.now());
+
+          let linkHtml = '';
+          if (link) {
+            linkHtml = `<a href="${link}" target="_blank" rel="noopener noreferrer" class="card-link">เปิดดูสื่อประกอบ &rarr;</a>`;
+          }
+
+          card.innerHTML = `
+            <span class="unit-badge">${tag}</span>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+            ${linkHtml}
+            <button type="button" class="custom-lesson-delete-btn" onclick="removeCustomLesson(this)">🗑️ ลบรายการนี้</button>
+          `;
+
+          lessonsGrid.appendChild(card);
+          saveAllChanges();
+          addForm.reset();
+          alert('เพิ่มเนื้อหา "' + title + '" เรียบร้อยแล้วครับ');
+        });
+      }
+
+      // ส่งออกไฟล์ index.html ฉบับอัปเดตถาวร
+      adminExportBtn.addEventListener('click', function () {
+        saveAllChanges();
+        const clonedDoc = document.documentElement.cloneNode(true);
+        clonedDoc.querySelector('body').classList.remove('admin-mode');
+        clonedDoc.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        const toggleBtn = clonedDoc.querySelector('#adminToggleBtn');
+        if (toggleBtn) toggleBtn.classList.remove('is-admin-active');
+        const toggleIcon = clonedDoc.querySelector('#adminIcon');
+        if (toggleIcon) toggleIcon.textContent = '🔒';
+        const toggleText = clonedDoc.querySelector('#adminText');
+        if (toggleText) toggleText.textContent = 'โหมดแอดมิน';
+
+        const fullHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // รีเซ็ตกลับเป็นค่าเริ่มต้น
+      adminResetBtn.addEventListener('click', function () {
+        if (confirm('ต้องการล้างข้อมูลที่แก้ไขค้างไว้ในเครื่องนี้และโหลดใหม่ใช่หรือไม่?')) {
+          localStorage.removeItem('elderly_admin_edits');
+          localStorage.removeItem('elderly_custom_lessons_html');
+          location.reload();
+        }
+      });
+    })();
+
+    // ฟังก์ชันลบการ์ดบทเรียนเพิ่มเติม
+    function removeCustomLesson(btn) {
+      if (confirm('ต้องการลบเนื้อหารายการนี้ใช่หรือไม่?')) {
+        const card = btn.closest('.card');
+        if (card) {
+          card.remove();
+          const lessonsGrid = document.getElementById('customLessonsGrid');
+          if (lessonsGrid) {
+            localStorage.setItem('elderly_custom_lessons_html', lessonsGrid.innerHTML);
+          }
+        }
+      }
+    }
   </script>
 </body>
 </html>
