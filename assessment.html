@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th" class="font-md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="แบบประเมินความปลอดภัยภายในบ้านเพื่อป้องกันการหกล้ม และแบบทดสอบวัดความรู้รายวิชา การดูแลสุขภาพผู้สูงอายุ">
+  <title>แบบทดสอบ &amp; เช็กลิสต์ | รายวิชา การดูแลสุขภาพผู้สูงอายุ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Accessibility & Course Utility Bar -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <div class="course-badge-top">
+        <span>รหัสวิชา: [ระบุรหัสวิชา เช่น GER-101]</span>
+        <span aria-hidden="true">|</span>
+        <span>[ชื่อสถาบัน / คณะ / หน่วยงาน]</span>
+      </div>
+      <div class="font-controls" role="group" aria-label="ปรับขนาดตัวอักษร">
+        <span>ขนาดตัวอักษร:</span>
+        <button type="button" class="font-btn" data-font="sm" aria-label="ตัวอักษรขนาดเล็ก">ก-</button>
+        <button type="button" class="font-btn active" data-font="md" aria-label="ตัวอักษรขนาดปกติ">ก</button>
+        <button type="button" class="font-btn" data-font="lg" aria-label="ตัวอักษรขนาดใหญ่">ก+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+        </span>
+        <span>
+          การดูแลสุขภาพผู้สูงอายุ
+          <span class="brand-sub">Elderly Health Care Course</span>
+        </span>
+      </a>
+
+      <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNavLinks">
+        เมนู &#9776;
+      </button>
+
+      <nav aria-label="เมนูหลัก">
+        <ul id="primaryNavLinks" class="nav-links">
+          <li><a href="index.html">หน้าหลัก</a></li>
+          <li><a href="lessons.html">บทเรียน</a></li>
+          <li><a href="assessment.html" class="active" aria-current="page">แบบทดสอบ &amp; เช็กลิสต์</a></li>
+          <li><a href="resources.html">เอกสารเสริม</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>เครื่องมือประเมินและแบบทดสอบวัดความรู้</h1>
+        <p>เลือกใช้งานเช็กลิสต์สำรวจความปลอดภัยภายในบ้านเพื่อป้องกันการพลัดตกหกล้ม หรือทำแบบทดสอบท้ายบทเรียนพร้อมเฉลยทันที</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Tab Switcher -->
+        <div class="tab-bar" role="tablist" aria-label="เลือกเครื่องมือประเมิน">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-checklist" data-tab="panel-checklist">
+            1. เช็กลิสต์ป้องกันการหกล้มในบ้าน
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" data-tab="panel-quiz">
+            2. แบบทดสอบวัดความรู้ (8 ข้อ)
+          </button>
+        </div>
+
+        <!-- Panel 1: Fall-Prevention Checklist -->
+        <div id="panel-checklist" class="tab-panel active" role="tabpanel">
+          <div class="progress-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+              <div>
+                <h2 style="font-size:1.2rem; margin-bottom:0.2rem;">ผลการประเมินความพร้อมของสภาพแวดล้อม</h2>
+                <p id="checklistScoreLabel" style="font-weight:600; color:var(--primary-dark); margin-bottom:0;">
+                  สภาพแวดล้อมปลอดภัยแล้ว 0 จาก 12 รายการ (0%)
+                </p>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <button type="button" id="checklistResetBtn" class="btn btn-outline btn-sm">ล้างค่าทั้งหมด</button>
+                <button type="button" onclick="window.print()" class="btn btn-primary btn-sm no-print">พิมพ์เช็กลิสต์</button>
+              </div>
+            </div>
+            <div class="progress-bar-bg" aria-hidden="true">
+              <div id="checklistProgressFill" class="progress-bar-fill"></div>
+            </div>
+            <p id="checklistAdviceLabel" style="font-size:0.92rem; color:var(--text-muted); margin-bottom:0;">
+              ติ๊กเลือกรายการที่บ้านของคุณมีอยู่แล้ว เพื่อประเมินความพร้อมด้านความปลอดภัย
+            </p>
+          </div>
+
+          <div class="checklist-group">
+            <h3>บริเวณห้องน้ำ (จุดเสี่ยงสูงสุด)</h3>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>พื้นห้องน้ำไม่ลื่น มีแผ่นกันลื่นหรือกระเบื้องผิวหยาบ และแยกส่วนเปียก-ส่วนแห้งชัดเจน</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>มีราวจับพยุงตัวที่ยึดแน่นบริเวณข้างชักโครกและบริเวณจุดอาบน้ำ</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>ใช้ชักโครกแบบนั่งราบที่มีความสูงพอเหมาะ ไม่ต้องนั่งยอง ๆ</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>มีเก้าอี้นั่งอาบน้ำที่ขาเก้าอี้มั่นคง มีจุกยางกันลื่น และประตูห้องน้ำสามารถเปิดจากด้านนอกได้กรณีฉุกเฉิน</span>
+            </label>
+          </div>
+
+          <div class="checklist-group">
+            <h3>ทางเดิน พื้นบ้าน และแสงสว่าง</h3>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>ทางเดินโล่ง ไม่มีสายไฟ ปลั๊กพ่วง หรือสิ่งของวางกีดขวาง</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>ไม่มีพรมเช็ดเท้าแบบเลื่อนหลุดง่ายหรือขอบพรมม้วนงอตามทางเดิน</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>มีแสงสว่างเพียงพอทั่วบ้าน และมีไฟกลางคืน (Night Light) ระหว่างเตียงนอนถึงห้องน้ำ</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>ระดับพื้นไม่ต่างระดับกะทันหัน หรือทำทางลาด/แถบสีสะท้อนเตือนตรงขอบต่างระดับ</span>
+            </label>
+          </div>
+
+          <div class="checklist-group">
+            <h3>ห้องนอน บันได และรองเท้า</h3>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>ความสูงเตียงเหมาะสม เมื่อผู้สูงอายุนั่งขอบเตียงแล้วฝ่าเท้าวางราบถึงพื้นได้พอดี</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>วางสวิตช์ไฟ ไฟฉาย หรือโทรศัพท์/กริ่งขอความช่วยเหลือไว้ใกล้มือข้างเตียง</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>บันไดมีราวจับมั่นคงตลอดแนว และติดแถบกันลื่นบริเวณจมูกบันไดทุกขั้น</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="safety-check">
+              <span>ผู้สูงอายุสวมรองเท้าหุ้มส้นหรือรองเท้าแตะที่พื้นยึดเกาะดี ไม่หลวมหลุดง่าย</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Panel 2: Interactive Knowledge Quiz -->
+        <div id="panel-quiz" class="tab-panel" role="tabpanel">
+          <div class="callout info" style="margin-top:0;">
+            <strong>คำชี้แจงแบบทดสอบ</strong>
+            เลือกคำตอบที่ถูกต้องที่สุดทั้ง 8 ข้อ จากนั้นกดปุ่ม "ตรวจคำตอบ" เพื่อดูคะแนนและคำอธิบายเฉลยทันที
+          </div>
+
+          <form id="quizForm">
+            <!-- Q1 -->
+            <div class="quiz-question" data-answer="c" data-explain="อาการสับสนเฉียบพลันหรือซึมลงกะทันหันไม่ใช่ความชราตามปกติ แต่อาจเกิดจากการติดเชื้อ ภาวะขาดน้ำ หรือผลข้างเคียงของยา ควรรีบพบแพทย์">
+              <h3>ข้อที่ 1: อาการใดต่อไปนี้เป็น "สัญญาณเตือน" ที่ควรพาผู้สูงอายุไปพบแพทย์ ไม่ควรมองว่าเกิดจากความชราตามปกติ?</h3>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q1" value="a"><span>ผิวหนังแห้งและบางลงเล็กน้อย</span></label>
+                <label class="quiz-option"><input type="radio" name="q1" value="b"><span>สายตายาวต้องใส่แว่นอ่านหนังสือ</span></label>
+                <label class="quiz-option"><input type="radio" name="q1" value="c"><span>สับสน ซึมลง หรือหลงทางเกิดขึ้นอย่างเฉียบพลัน</span></label>
+                <label class="quiz-option"><input type="radio" name="q1" value="d"><span>เส้นผมเปลี่ยนเป็นสีขาวตามอายุ</span></label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="quiz-question" data-answer="b" data-explain="ผู้สูงอายุต้องการโปรตีนคุณภาพดีที่ย่อยง่าย เช่น ปลา ไข่ เต้าหู้ เพื่อรักษามวลกล้ามเนื้อและป้องกันภาวะกล้ามเนื้อพร่อง">
+              <h3>ข้อที่ 2: ข้อใดเป็นแนวทางจัดโภชนาการที่เหมาะสมสำหรับผู้สูงอายุทั่วไป (ที่ไม่มีข้อห้ามทางการแพทย์)?</h3>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q2" value="a"><span>งดโปรตีนทุกชนิดเพราะผู้สูงอายุไม่ต้องใช้สร้างกล้ามเนื้อแล้ว</span></label>
+                <label class="quiz-option"><input type="radio" name="q2" value="b"><span>เน้นโปรตีนย่อยง่าย เช่น ปลา ไข่ เต้าหู้ ร่วมกับผักผลไม้และลดเค็ม</span></label>
+                <label class="quiz-option"><input type="radio" name="q2" value="c"><span>รับประทานอาหารรสจัดและเค็มขึ้นเพื่อกระตุ้นความอยากอาหาร</span></label>
+                <label class="quiz-option"><input type="radio" name="q2" value="d"><span>ดื่มน้ำให้น้อยที่สุดเพื่อไม่ต้องเข้าห้องน้ำบ่อย</span></label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="quiz-question" data-answer="a" data-explain="การนั่งห้อยขาข้างเตียงสักครู่ก่อนลุกยืนช่วยให้ระบบไหลเวียนเลือดปรับตัว ป้องกันอาการหน้ามืดจากความดันโลหิตตกเมื่อเปลี่ยนท่า">
+              <h3>ข้อที่ 3: เพื่อป้องกันอาการหน้ามืดหกล้มเมื่อตื่นนอน ผู้สูงอายุควรปฏิบัติอย่างไรก่อนลุกขึ้นยืน?</h3>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q3" value="a"><span>ค่อย ๆ ตะแคงตัวลุกนั่งห้อยขาข้างเตียง 1–2 นาทีให้หายมึนงงก่อนยืน</span></label>
+                <label class="quiz-option"><input type="radio" name="q3" value="b"><span>รีบลุกยืนทันทีเพื่อกระตุ้นให้หัวใจสูบฉีดเลือด</span></label>
+                <label class="quiz-option"><input type="radio" name="q3" value="c"><span>ก้มศีรษะลงต่ำสุดแล้วจึงลุกเดิน</span></label>
+                <label class="quiz-option"><input type="radio" name="q3" value="d"><span>ปิดไฟให้มืดสนิทขณะเดินไปห้องน้ำ</span></label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="quiz-question" data-answer="d" data-explain="จุดเสี่ยงหกล้มที่พบบ่อยที่สุดคือห้องน้ำ ควรติดราวจับ ป้องกันพื้นลื่น แยกส่วนเปียก-แห้ง และไม่ใช้พรมเช็ดเท้าที่เลื่อนหลุดง่าย">
+              <h3>ข้อที่ 4: การจัดสภาพแวดล้อมใดช่วยลดความเสี่ยงการพลัดตกหกล้มในบ้านได้ดีที่สุด?</h3>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q4" value="a"><span>ปูพรมผืนเล็ก ๆ วางอิสระทั่วทางเดินเพื่อความนุ่มเท้า</span></label>
+                <label class="quiz-option"><input type="radio" name="q4" value="b"><span>ใช้ชักโครกแบบนั่งยองเพื่อฝึกกำลังขา</span></label>
+                <label class="quiz-option"><input type="radio" name="q4" value="c"><span>หรี่ไฟทางเดินให้สลัวตลอดคืนเพื่อให้หลับสบาย</span></label>
+                <label class="quiz-option"><input type="radio" name="q4" value="d"><span>ติดราวจับในห้องน้ำ ใช้พื้นกันลื่น และเพิ่มไฟส่องสว่างทางเดิน</span></label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="quiz-question" data-answer="b" data-explain="ยาบางชนิดเป็นยาออกฤทธิ์เนิ่นหรือเคลือบป้องกันกระเพาะอาหาร การบดหรือแกะแคปซูลเองอาจทำให้ยาออกฤทธิ์แรงเกินไปหรือเสื่อมสภาพ ควรปรึกษาเภสัชกรก่อนเสมอ">
+              <h3>ข้อที่ 5: หากผู้สูงอายุกลืนยาเม็ดลำบาก ผู้ดูแลควรทำอย่างไร?</h3>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q5" value="a"><span>บดยาทุกชนิดผสมน้ำผลไม้หรือนมให้ดื่มทันที</span></label>
+                <label class="quiz-option"><input type="radio" name="q5" value="b"><span>ปรึกษาแพทย์หรือเภสัชกรว่ายาชนิดนั้นสามารถบด หัก หรือเปลี่ยนรูปแบบยาได้หรือไม่</span></label>
+                <label class="quiz-option"><input type="radio" name="q5" value="c"><span>งดยานั้นไปเลยหากเม็ดใหญ่เกินไป</span></label>
+                <label class="quiz-option"><input type="radio" name="q5" value="d"><span>แกะแคปซูลทุกชนิดเทผงยาใส่ช้อนให้กินแทน</span></label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="quiz-question" data-answer="c" data-explain="การใช้กล่องแบ่งยาตามมื้อ (เช้า-กลางวัน-เย็น-ก่อนนอน) และตรวจสอบฉลากตามหลัก 5 ถูก ช่วยป้องกันการลืมกินยาหรือกินยาซ้ำได้ดี">
+              <h3>ข้อที่ 6: ข้อใดช่วยลดความผิดพลาดจากการกินยาซ้ำหรือลืมกินยาในผู้สูงอายุที่มีโรคเรื้อรัง?</h3>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q6" value="a"><span>เทยาทุกซองรวมใส่โหลแก้วเดียวกันเพื่อให้หยิบสะดวก</span></label>
+                <label class="quiz-option"><input type="radio" name="q6" value="b"><span>หยุดยาความดันทันทีเมื่อวัดความดันได้ปกติหนึ่งครั้ง</span></label>
+                <label class="quiz-option"><input type="radio" name="q6" value="c"><span>จัดยาใส่กล่องแบ่งตามวันและมื้ออาหาร พร้อมตรวจเช็กฉลากยาทุกครั้ง</span></label>
+                <label class="quiz-option"><input type="radio" name="q6" value="d"><span>ซื้อยาชุดเสริมจากร้านค้ามาทานควบคู่กัน</span></label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="quiz-question" data-answer="a" data-explain="การพูดด้วยน้ำเสียงสงบ ประโยคสั้นชัดเจน และเบี่ยงเบนความสนใจอย่างอ่อนโยน จะช่วยลดความหงุดหงิดและสร้างความไว้วางใจได้ดีกว่าการโต้เถียง">
+              <h3>ข้อที่ 7: เมื่อสื่อสารกับผู้สูงอายุที่มีภาวะสมองเสื่อมและพูดเหตุการณ์คลาดเคลื่อน ผู้ดูแลควรตอบสนองอย่างไร?</h3>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q7" value="a"><span>รับฟังอย่างใจเย็น ไม่โต้เถียงเอาชนะ และเบี่ยงเบนความสนใจไปเรื่องที่สบายใจ</span></label>
+                <label class="quiz-option"><input type="radio" name="q7" value="b"><span>รีบอธิบายโต้แย้งเสียงดังให้จำความจริงให้ได้</span></label>
+                <label class="quiz-option"><input type="radio" name="q7" value="c"><span>ถามคำถามยาว ๆ หลายเรื่องพร้อมกันเพื่อฝึกสมอง</span></label>
+                <label class="quiz-option"><input type="radio" name="q7" value="d"><span>หลีกเลี่ยงการพูดคุยด้วยเพื่อตัดปัญหา</span></label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="quiz-question" data-answer="d" data-explain="ผู้ดูแลควรมีเวลาพักผ่อน แบ่งหน้าที่กับคนในครอบครัว และขอรับคำปรึกษาเมื่อเครียดเพื่อป้องกันภาวะหมดไฟ (Caregiver Burnout) นอกจากนี้หมายเลข 1669 คือสายด่วนการแพทย์ฉุกเฉิน">
+              <h3>ข้อที่ 8: ข้อใดกล่าวถูกต้องเกี่ยวกับการดูแลผู้ดูแล (Caregiver) และระบบช่วยเหลือฉุกเฉิน?</h3>
+              <div class="quiz-options">
+                <label class="quiz-option"><input type="radio" name="q8" value="a"><span>ผู้ดูแลที่ดีต้องดูแลผู้สูงอายุคนเดียวตลอด 24 ชั่วโมงโดยไม่ควรขอความช่วยเหลือ</span></label>
+                <label class="quiz-option"><input type="radio" name="q8" value="b"><span>ภาวะหมดไฟของผู้ดูแลไม่มีผลต่อคุณภาพการดูแลผู้สูงอายุ</span></label>
+                <label class="quiz-option"><input type="radio" name="q8" value="c"><span>หากพบเหตุฉุกเฉินทางการแพทย์ให้โทรสายด่วน 1111</span></label>
+                <label class="quiz-option"><input type="radio" name="q8" value="d"><span>ผู้ดูแลควรแบ่งเวลาพักผ่อนสลับเวรกับครอบครัว และหากมีเหตุฉุกเฉินทางการแพทย์ให้โทร 1669</span></label>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.25rem;">
+              <button type="submit" class="btn btn-primary">ตรวจคำตอบ</button>
+              <button type="button" id="quizResetBtn" class="btn btn-outline">ทำแบบทดสอบใหม่</button>
+            </div>
+          </form>
+
+          <div id="quizResultBanner" class="result-banner" aria-live="polite">
+            <h3 id="quizScoreText" style="color:var(--primary-dark); margin-bottom:0.35rem;"></h3>
+            <p id="quizAdviceText" style="margin-bottom:0;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>รายวิชา การดูแลสุขภาพผู้สูงอายุ</h3>
+          <p>สื่อการเรียนรู้เพื่อส่งเสริมความเข้าใจในการดูแลผู้สูงอายุอย่างถูกต้อง ปลอดภัย และเปี่ยมด้วยความใส่ใจ</p>
+        </div>
+        <div>
+          <h4>เมนูลัด</h4>
+          <ul>
+            <li><a href="index.html">หน้าหลัก</a></li>
+            <li><a href="lessons.html">คลังบทเรียน 6 หน่วย</a></li>
+            <li><a href="assessment.html#checklist">เช็กลิสต์ป้องกันการหกล้ม</a></li>
+            <li><a href="assessment.html#quiz">แบบทดสอบวัดความรู้</a></li>
+            <li><a href="resources.html">เอกสารเสริมและสายด่วน</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>สายด่วนสำคัญ</h4>
+          <ul>
+            <li>การแพทย์ฉุกเฉิน: <strong>1669</strong></li>
+            <li>ศูนย์ช่วยเหลือสังคม: <strong>1300</strong></li>
+            <li>สายด่วนสุขภาพจิต: <strong>1323</strong></li>
+            <li>สายด่วน สปสช. (สิทธิบัตรทอง): <strong>1330</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 รายวิชา การดูแลสุขภาพผู้สูงอายุ • [ชื่อสถาบัน]</span>
+        <span>ออกแบบเพื่อการอ่านง่าย รองรับทุกขนาดหน้าจอ</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
