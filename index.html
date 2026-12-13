@@ -328,3 +328,336 @@
   <script src="js/main.js"></script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>การดูแลสุขภาพผู้สูงอายุ | อ.นพมาศ ร่มเกตุ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f4f8f6;
+      --surface-color: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --accent-color: #0d9488;
+      --accent-hover: #0f766e;
+      --border-color: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --surface-color: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --accent-color: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --border-color: #334155;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 18px; /* ขนาดตัวอักษรอ่านง่ายสำหรับผู้สูงอายุ */
+    }
+
+    /* Navbar */
+    header {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--accent-color);
+    }
+
+    .theme-btn {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-color);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow);
+      background-color: var(--surface-color);
+    }
+
+    .hero img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-content {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-color);
+    }
+
+    /* Instructor Card */
+    .instructor-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .instructor-avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-color);
+      flex-shrink: 0;
+    }
+
+    .instructor-info {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    [data-theme="dark"] .badge {
+      color: #0f172a;
+    }
+
+    /* Health Cards Grid */
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent-color);
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-body h3 {
+      margin-bottom: 0.5rem;
+      color: var(--accent-color);
+    }
+
+    /* QR Code Section */
+    #qrcode {
+      background-color: var(--surface-color);
+      border: 2px dashed var(--accent-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .qr-box {
+      width: 200px;
+      height: 200px;
+      margin: 1.5rem auto;
+      background-color: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">🌿 สุขภาพดีวัยเก๋า</div>
+    <button class="theme-btn" id="themeToggle" aria-label="สลับโหมดสี">
+      <span id="themeIcon">🌙</span>
+      <span id="themeText">โหมดกลางคืน</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- ภาพแบนเนอร์หลัก -->
+    <section class="hero">
+      <img src="banner-exercise.jpg" alt="ผู้สูงอายุออกกำลังกายในสวน">
+      <div class="hero-content">
+        <h1>สื่อการเรียนรู้การดูแลสุขภาพผู้สูงอายุ</h1>
+        <p style="color: var(--text-secondary);">เสริมสร้างสุขภาวะที่ดีทั้งกายและใจ เพื่อคุณภาพชีวิตที่ยั่งยืนในวัยเกษียณ</p>
+      </div>
+    </section>
+
+    <!-- โปรไฟล์ผู้สอน -->
+    <section class="instructor-card">
+      <!-- ใส่ไฟล์รูป อ.นพมาศ ร่มเกตุ ชื่อ instructor.jpg -->
+      <img src="instructor.jpg" alt="อ.นพมาศ ร่มเกตุ" class="instructor-avatar">
+      <div class="instructor-info">
+        <span class="badge">ผู้สอน / วิทยากร</span>
+        <h2>อ.นพมาศ ร่มเกตุ</h2>
+        <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+          ผู้เชี่ยวชาญและอาจารย์ผู้ถ่ายทอดองค์ความรู้ด้านการดูแลสุขภาพผู้สูงอายุ การส่งเสริมสุขภาพองค์รวม และการป้องกันภาวะแทรกซ้อนในวัยสูงอายุ
+        </p>
+      </div>
+    </section>
+
+    <!-- สาระสุขภาพ -->
+    <h2 class="section-title">สาระสำคัญการดูแลสุขภาพผู้สูงอายุ</h2>
+    <section class="grid">
+      <article class="card">
+        <img src="food-healthy.jpg" alt="โภชนาการสำหรับผู้สูงอายุ">
+        <div class="card-body">
+          <h3>🥗 โภชนาการสมวัย</h3>
+          <p style="color: var(--text-secondary);">เน้นอาหารย่อยง่าย โปรตีนคุณภาพดีจากปลาและไข่ ผักผลไม้หลากสี ลดหวาน มัน เค็ม</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="health-check.jpg" alt="การตรวจสุขภาพผู้สูงอายุ">
+        <div class="card-body">
+          <h3>🩺 การตรวจเช็กสุขภาพสม่ำเสมอ</h3>
+          <p style="color: var(--text-secondary);">ติดตามค่าความดันโลหิต ระดับน้ำตาลในเลือด และรับประทานยาตามคำแนะนำของแพทย์อย่างต่อเนื่อง</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ส่วน QR Code -->
+    <section id="qrcode">
+      <h2 style="color: var(--accent-color);">📱 สแกน QR Code เพื่อเข้าถึงสื่อการสอน</h2>
+      <p style="color: var(--text-secondary);">สามารถบันทึกหรือแชร์ QR Code นี้ให้ผู้สูงอายุและผู้ดูแลเปิดใช้งานได้ทันที</p>
+      <div class="qr-box">
+        <!-- สร้าง QR Code อัตโนมัติชี้มาที่หน้าเว็บนี้ -->
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://nopamasro-coder.github.io/Health-Elderly/%23qrcode" alt="QR Code เว็บไซต์สุขภาพผู้สูงอายุ">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    จัดทำโดย อ.นพมาศ ร่มเกตุ | สื่อส่งเสริมสุขภาพผู้สูงอายุ
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    const htmlEl = document.documentElement;
+
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'โหมดกลางวัน';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'โหมดกลางคืน';
+      }
+    }
+
+    // โหลดค่าโหมดสีที่บันทึกไว้
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      setTheme(currentTheme === 'light' ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>
