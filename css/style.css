@@ -1054,3 +1054,296 @@ tr:last-child td {
     break-inside: avoid;
   }
 }
+
+/* ==========================================================================
+   QR Code Share Section (index.html)
+   ========================================================================== */
+.qr-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.qr-box {
+  background: #ffffff;
+  border: 2px solid var(--primary-light);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.qr-box svg {
+  width: 220px;
+  height: 220px;
+}
+
+.qr-url-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  word-break: break-all;
+  margin: 0.75rem 0 1rem;
+  color: var(--primary-dark);
+}
+
+.qr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.qr-status {
+  margin-top: 0.65rem;
+  font-size: 0.86rem;
+  color: var(--success);
+  min-height: 1.2em;
+}
+
+@media (max-width: 720px) {
+  .qr-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .qr-box {
+    margin: 0 auto;
+  }
+
+  .qr-actions {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Offline Course Chatbot Widget (Bottom-Right)
+   ========================================================================== */
+.chatbot-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.chatbot-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 0.75rem 1.2rem;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(19, 78, 72, 0.28);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.chatbot-fab:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.chatbot-panel {
+  display: none;
+  width: min(390px, calc(100vw - 24px));
+  max-height: min(560px, calc(100vh - 110px));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 42px rgba(19, 78, 72, 0.22);
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.chatbot-panel.open {
+  display: flex;
+}
+
+.chatbot-header {
+  background: var(--primary-dark);
+  color: #ffffff;
+  padding: 0.85rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chatbot-header strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+}
+
+.chatbot-subtitle {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.88;
+}
+
+.chatbot-close-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chatbot-close-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.chatbot-messages {
+  padding: 0.9rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #f7faf9;
+}
+
+.chatbot-msg {
+  max-width: 88%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.chatbot-msg.bot {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-bottom-left-radius: 4px;
+}
+
+.chatbot-msg.user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.chatbot-msg-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.25rem;
+}
+
+.chatbot-msg-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.chatbot-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+}
+
+.chatbot-chip {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid #cce3df;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.chatbot-chip:hover {
+  background: #cde7e3;
+}
+
+.chatbot-input-row {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.65rem 0.75rem;
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+}
+
+.chatbot-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.52rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+}
+
+.chatbot-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.chatbot-send-btn {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.52rem 0.95rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chatbot-send-btn:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 480px) {
+  .chatbot-widget {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .chatbot-fab {
+    padding: 0.65rem 1rem;
+    font-size: 0.86rem;
+  }
+}

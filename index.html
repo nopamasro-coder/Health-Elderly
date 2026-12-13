@@ -244,8 +244,33 @@
       </div>
     </section>
 
+    <!-- QR Code Share Section -->
+    <section id="qrcode" class="section section-alt">
+      <div class="container">
+        <div class="qr-card">
+          <div class="qr-grid">
+            <div id="siteQrContainer" class="qr-box" aria-label="QR Code สำหรับเปิดเว็บไซต์รายวิชา การดูแลสุขภาพผู้สูงอายุ"></div>
+            <div>
+              <span class="unit-badge">สแกนเพื่อเปิดบนมือถือ (Offline QR)</span>
+              <h2 style="font-size:1.45rem; color:var(--primary-dark); margin-bottom:0.45rem;">QR Code เข้าถึงเว็บไซต์รายวิชา</h2>
+              <p style="color:var(--text-muted); margin-bottom:0;">
+                ใช้กล้องมือถือหรือแอปสแกน QR Code เพื่อเปิดหน้าเว็บไซต์นี้ได้ทันที เหมาะสำหรับแจกผู้เรียน ผู้ดูแล หรือติดไว้ในเอกสารประกอบการสอน
+              </p>
+              <div id="qrUrlText" class="qr-url-box">https://nopamasro-coder.github.io/Health-Elderly/</div>
+              <div class="qr-actions no-print">
+                <button type="button" id="qrCopyBtn" class="btn btn-primary btn-sm">คัดลอกลิงก์</button>
+                <button type="button" id="qrDownloadBtn" class="btn btn-outline btn-sm">ดาวน์โหลด QR (SVG)</button>
+                <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">พิมพ์หน้านี้</button>
+              </div>
+              <div id="qrStatusMsg" class="qr-status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Instructor Info -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
         <div class="callout info" style="margin:0;">
           <strong>ข้อมูลผู้สอนและช่องทางติดต่อรายวิชา</strong>
@@ -278,6 +303,7 @@
             <li><a href="assessment.html#checklist">เช็กลิสต์ป้องกันการหกล้ม</a></li>
             <li><a href="assessment.html#quiz">แบบทดสอบวัดความรู้</a></li>
             <li><a href="resources.html">เอกสารเสริมและสายด่วน</a></li>
+            <li><a href="index.html#qrcode">QR Code เข้าถึงเว็บไซต์</a></li>
           </ul>
         </div>
         <div>
@@ -297,6 +323,8 @@
     </div>
   </footer>
 
+  <script src="js/qrcode.js"></script>
+  <script src="js/chatbot.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

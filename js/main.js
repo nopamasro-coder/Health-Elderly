@@ -254,12 +254,67 @@
     });
     updateChecklistProgress();
 
-    if (checklistResetBtn) {
-      checklistResetBtn.addEventListener('click', () => {
-        checklistBoxes.forEach((box) => {
-          box.checked = false;
+      if (checklistResetBtn) {
+        checklistResetBtn.addEventListener('click', () => {
+          checklistBoxes.forEach((box) => {
+            box.checked = false;
+          });
+          updateChecklistProgress();
         });
-        updateChecklistProgress();
+      }
+    }
+
+  /* ------------------------------------------------------------------------
+     7. Offline QR Code Renderer & Share Actions (index.html)
+     ------------------------------------------------------------------------ */
+  const qrContainer = document.getElementById('siteQrContainer');
+  const qrUrlText = document.getElementById('qrUrlText');
+  const qrCopyBtn = document.getElementById('qrCopyBtn');
+  const qrDownloadBtn = document.getElementById('qrDownloadBtn');
+  const qrStatusMsg = document.getElementById('qrStatusMsg');
+
+  if (qrContainer && window.OfflineQR) {
+    const CANONICAL_URL = 'https://nopamasro-coder.github.io/Health-Elderly/';
+    const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+    const targetUrl = isHttp
+      ? window.location.origin + window.location.pathname.replace(/index\.html$/, '')
+      : CANONICAL_URL;
+
+    const svgMarkup = window.OfflineQR.toSVG(targetUrl, {
+      size: 220,
+      quiet: 3,
+      fg: '#134e48',
+      bg: '#ffffff'
+    });
+    qrContainer.innerHTML = svgMarkup;
+
+    if (qrUrlText) {
+      qrUrlText.textContent = targetUrl;
+    }
+
+    if (qrCopyBtn) {
+      qrCopyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(targetUrl);
+          if (qrStatusMsg) qrStatusMsg.textContent = 'คัดลอกลิงก์เว็บไซต์เรียบร้อยแล้ว';
+        } catch (_) {
+          if (qrStatusMsg) qrStatusMsg.textContent = 'ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกลิงก์ด้านบน';
+        }
+      });
+    }
+
+    if (qrDownloadBtn) {
+      qrDownloadBtn.addEventListener('click', () => {
+        const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = 'health-elderly-qrcode.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(blobUrl);
+        if (qrStatusMsg) qrStatusMsg.textContent = 'ดาวน์โหลดไฟล์ QR Code (.svg) เรียบร้อยแล้ว';
       });
     }
   }
